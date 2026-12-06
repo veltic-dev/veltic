@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>App preview</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/preview-app/preview.css" />
+    <script src="/preview-app/preview.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <span><span class="mark">L</span><span id="preview-brand">Lumen</span></span
+      ><small id="preview-version">App preview</small>
+    </header>
+    <details id="preview-feedback" class="preview-feedback" hidden>
+      <summary>Feedback</summary>
+      <form id="feedback-form">
+        <div class="feedback-target-row">
+          <span id="feedback-target">Whole screen</span
+          ><button id="select-element" type="button" aria-pressed="false">Select element</button>
+        </div>
+        <label for="feedback-body">What should change?</label
+        ><textarea
+          id="feedback-body"
+          rows="3"
+          maxlength="800"
+          required
+          placeholder="Describe what you expected to happen."
+        ></textarea>
+        <details>
+          <summary>Attach a screenshot</summary>
+          <label for="feedback-screenshot">Screenshot (up to 500 KB)</label
+          ><input id="feedback-screenshot" type="file" accept="image/png,image/jpeg,image/webp" />
+        </details>
+        <label id="feedback-destination" for="feedback-send-to"
+          >Send feedback to<select id="feedback-send-to">
+            <option value="agent">My agent</option>
+            <option value="report">Save for review</option>
+          </select></label
+        >
+        <button type="submit">Send feedback</button>
+        <p id="feedback-result" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+    <main id="preview-root"></main>
+    <footer>Sample app · Veltic interactive demo</footer>
+  </body>
+</html>

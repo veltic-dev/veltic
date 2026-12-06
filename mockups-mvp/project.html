@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <script>
+      /* Appearance before first paint, from the copy appearance.js keeps per viewer. */
+      (function () {
+        var root = document.documentElement;
+        root.dataset.theme = "dark";
+        try {
+          var all = JSON.parse(localStorage.getItem("veltic.mvp.appearance.v1") || "{}");
+          var a = all[all.current] || {};
+          var system = a.theme === "system" && matchMedia("(prefers-color-scheme: light)").matches;
+          root.dataset.theme = a.theme === "light" || system ? "light" : "dark";
+          root.dataset.themePref = a.theme || "dark";
+          if (a.accent) root.dataset.accent = a.accent;
+          if (a.contrast) root.dataset.contrast = a.contrast;
+          if (a.density) root.dataset.density = a.density;
+          ["surface", "font", "codeFont", "radius", "scale"].forEach(function (k) { if (a[k]) root.dataset[k] = a[k]; });
+          if (a.accent === "custom" && a.customDark) {
+            root.style.setProperty("--custom-dark", a.customDark);
+            root.style.setProperty("--custom-light", a.customLight);
+          }
+        } catch (e) {}
+        document.querySelector('meta[name="color-scheme"]').content = root.dataset.theme;
+      })();
+    </script>
+    <title>Project board · Veltic</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="motion.js"></script>
+    <link rel="stylesheet" href="workflows.css" />
+    <link rel="stylesheet" href="reviews.css" />
+    <link rel="stylesheet" href="environment.css" />
+    <link rel="stylesheet" href="sharing.css" />
+    <link rel="stylesheet" href="settings.css" />
+    <link rel="stylesheet" href="account.css" />
+    <link rel="stylesheet" href="providers.css" />
+    <link rel="stylesheet" href="models.css" />
+    <link rel="stylesheet" href="roles.css" />
+    <link rel="stylesheet" href="infrastructure.css" />
+    <link rel="stylesheet" href="delegation.css" />
+    <link rel="stylesheet" href="continuity.css" />
+    <link rel="stylesheet" href="palette.css" />
+    <link rel="stylesheet" href="entry.css" />
+    <link rel="stylesheet" href="conductor.css" />
+    <link rel="stylesheet" href="memory.css" />
+    <link rel="stylesheet" href="compute.css" />
+    <link rel="stylesheet" href="stage.css" />
+    <link rel="stylesheet" href="host.css" />
+    <link rel="stylesheet" href="automations.css" />
+    <link rel="stylesheet" href="customise.css" />
+    <link rel="stylesheet" href="appearance.css" />
+    <script src="icons.js" defer></script>
+    <script src="data.js" defer></script>
+    <script src="workspace.js" defer></script>
+    <script src="mobile.js" defer></script>
+    <script src="diff.js" defer></script>
+    <script src="lifecycle.js" defer></script>
+    <script src="workflows.js" defer></script>
+    <script src="reviews.js" defer></script>
+    <script src="environment.js" defer></script>
+    <script src="account.js" defer></script>
+    <script src="models.js" defer></script>
+    <script src="roles.js" defer></script>
+    <script src="settings.js" defer></script>
+    <script src="appearance.js" defer></script>
+    <script src="providers.js" defer></script>
+    <script src="infrastructure.js" defer></script>
+    <script src="delegation.js" defer></script>
+    <script src="continuity.js" defer></script>
+    <script src="palette.js" defer></script>
+    <script src="ai.js" defer></script>
+    <script src="identity.js" defer></script>
+    <script src="entry.js" defer></script>
+    <script src="ask.js" defer></script>
+    <script src="customise.js" defer></script>
+    <script src="today.js" defer></script>
+    <script src="memory.js" defer></script>
+    <script src="compute.js" defer></script>
+    <script src="stage.js" defer></script>
+    <script src="host.js" defer></script>
+    <script src="automations.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body data-page="project">
+    <a class="skip-link" href="#main">Skip to content</a>
+    <div id="app"></div>
+    <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="toast" data-testid="notification" role="status" hidden></div>
+    <dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+  </body>
+</html>

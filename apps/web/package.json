@@ -1,0 +1,35 @@
+{
+  "name": "@veltic/web",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc -p .",
+    "test": "vitest run --passWithNoTests"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "catalog:",
+    "@tanstack/react-router": "catalog:",
+    "@trpc/client": "catalog:",
+    "@trpc/tanstack-react-query": "catalog:",
+    "@veltic/shared": "workspace:*",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "@tanstack/ai-client": "catalog:",
+    "@tanstack/ai-react": "catalog:"
+  },
+  "devDependencies": {
+    "@trpc/server": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "@veltic/api": "workspace:*",
+    "@vitejs/plugin-react": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "@types/node": "catalog:"
+  }
+}

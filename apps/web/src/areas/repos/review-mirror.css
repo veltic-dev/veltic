@@ -1,0 +1,29 @@
+.review-mirror-settings .cu-toggle {
+  align-items: flex-start;
+}
+.review-mirror-settings .cu-toggle > span:first-child {
+  min-width: 0;
+}
+.review-mirror-settings .hs-switch {
+  position: relative;
+  flex-shrink: 0;
+  justify-content: flex-end;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 3px 0;
+}
+.review-mirror-settings .hs-switch input {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  pointer-events: auto;
+  cursor: inherit;
+}
+.review-mirror-settings .hs-switch-track {
+  pointer-events: none;
+}
+.review-mirror-settings .hs-switch:has(input:disabled) {
+  opacity: 0.6;
+  cursor: default;
+}

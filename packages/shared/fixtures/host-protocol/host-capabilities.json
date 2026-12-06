@@ -1,0 +1,26 @@
+{
+  "type": "capabilities",
+  "capabilities": {
+    "node": null,
+    "git": "2.51.0",
+    "xcode": null,
+    "simulators": [],
+    "android": {
+      "sdkPath": "/home/builder/Android/Sdk",
+      "emulators": [
+        "Pixel_9_API_36"
+      ],
+      "java": "21.0.12.1",
+      "kvm": true,
+      "systemImages": [
+        "system-images;android-36;google_apis;x86_64"
+      ]
+    },
+    "clis": {
+      "claude": null,
+      "codex": "0.159.3",
+      "grok": null
+    },
+    "isolation": "none"
+  }
+}

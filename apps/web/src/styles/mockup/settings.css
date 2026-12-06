@@ -1,0 +1,365 @@
+.st-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  width: min(880px, calc(100vw - 32px));
+  max-width: none;
+  height: min(720px, calc(100dvh - 48px));
+  max-height: none;
+  overflow: hidden;
+}
+.st-dialog .dialog-head,
+.st-dialog .dialog-foot {
+  flex-shrink: 0;
+}
+.st-dialog .dialog-body {
+  padding: 0;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.st-layout {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 174px minmax(0, 1fr);
+}
+.st-scope-nav {
+  background: var(--sidebar);
+  border-right: 1px solid var(--border-soft);
+  padding: 14px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  overflow: auto;
+}
+.st-scope-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  padding: 10px;
+  border-radius: 6px;
+  color: var(--secondary);
+  width: 100%;
+  min-width: 0;
+}
+.st-scope-link > span {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.st-scope-link small {
+  color: var(--muted);
+  font-size: 11px;
+}
+.st-scope-link strong {
+  font-size: 13px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.st-scope-link:hover {
+  background: var(--raised);
+}
+.st-scope-link.active {
+  color: var(--text);
+  background: var(--raised);
+}
+.st-scope-link:last-child {
+  margin-top: auto;
+}
+.st-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.st-context {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 19px 26px 8px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+.st-context > span:first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-weight: 500;
+}
+.st-context > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+.st-section-nav {
+  display: flex;
+  flex-wrap: wrap;
+  padding: 0 22px;
+  border-bottom: 1px solid var(--border-soft);
+  overflow: auto;
+  flex-shrink: 0;
+}
+.st-section-nav > button {
+  position: relative;
+  font-size: 12px;
+  padding: 12px 8px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.st-section-nav > button:hover {
+  color: var(--text);
+}
+.st-section-nav > button[aria-current] {
+  color: var(--text);
+}
+.st-section-nav > button[aria-current]::after {
+  content: "";
+  height: 2px;
+  background: var(--text);
+  position: absolute;
+  bottom: 0;
+  left: 8px;
+  right: 8px;
+}
+.st-content {
+  padding: 22px 26px 28px;
+  overflow: auto;
+  min-height: 0;
+  flex: 1;
+}
+.st-content form {
+  margin: 0;
+}
+.st-content fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.st-content .field {
+  margin: 0 0 17px;
+}
+.st-content .field > input,
+.st-content .field > select,
+.st-content .field > textarea {
+  width: 100%;
+  font-size: 13px;
+}
+.st-intro {
+  font-size: 13px;
+  color: var(--secondary);
+  margin-bottom: 22px !important;
+  line-height: 1.65;
+}
+.st-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+}
+.st-help {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  margin: 12px 0 !important;
+}
+.st-inherited-value {
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 400;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.st-reset {
+  color: var(--secondary);
+  font-size: 12px;
+  padding: 4px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.st-reset:hover {
+  color: var(--text);
+}
+.st-related {
+  margin-top: 22px;
+  border-top: 1px solid var(--border-soft);
+}
+.st-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: calc(var(--row-y-sm) + 1px) 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.st-row > div {
+  min-width: 0;
+}
+.st-row strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+.st-row p {
+  color: var(--muted);
+  font-size: 12px;
+  margin: 4px 0 0 !important;
+  line-height: 1.6;
+}
+.st-row > .button {
+  flex-shrink: 0;
+}
+.st-members {
+  display: flex;
+  flex-direction: column;
+}
+.st-member {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.st-member > div {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.st-member strong {
+  font-size: 13px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+.st-member small {
+  color: var(--muted);
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.st-invite {
+  margin-top: 20px;
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+.st-invite > .field {
+  flex: 1;
+  margin-bottom: 0;
+}
+.st-invite > button {
+  flex-shrink: 0;
+  min-height: 38px;
+}
+.st-billing-summary {
+  display: flex;
+  gap: 40px;
+  padding-bottom: 18px;
+  margin-bottom: 22px;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 12px;
+  color: var(--secondary);
+}
+.st-billing-summary strong {
+  display: block;
+  font-size: 19px;
+  color: var(--text);
+  font-weight: 500;
+  margin-top: 5px;
+  font-variant-numeric: tabular-nums;
+}
+.st-dialog .dialog-foot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.st-save-status {
+  margin-right: auto;
+  color: var(--muted);
+  font-size: 12px;
+}
+.st-scope-mobile {
+  display: none;
+}
+.code-lines {
+  font-size: var(--code-size, 12px);
+}
+.st-reduce-motion *,
+.st-reduce-motion *::before,
+.st-reduce-motion *::after {
+  transition-duration: 0s !important;
+  animation-duration: 0s !important;
+  animation-iteration-count: 1 !important;
+  scroll-behavior: auto !important;
+}
+@media (max-width: 700px) {
+  .st-dialog[open] {
+    width: calc(100vw - 24px);
+    height: calc(100dvh - 24px);
+  }
+  .st-layout {
+    display: flex;
+    flex-direction: column;
+  }
+  .st-scope-nav {
+    display: none;
+  }
+  .st-scope-mobile {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    padding: 12px 18px;
+    background: var(--sidebar);
+    font-size: 12px;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border-soft);
+    flex-shrink: 0;
+  }
+  .st-scope-mobile select {
+    flex: 1;
+    width: 0;
+    font-size: 12px;
+  }
+  .st-main {
+    flex: 1;
+  }
+  .st-context {
+    padding: 16px 18px 4px;
+  }
+  .st-section-nav {
+    padding: 0 12px;
+    flex-wrap: nowrap;
+  }
+  .st-content {
+    padding: 18px;
+  }
+  .st-form-grid {
+    grid-template-columns: 1fr;
+  }
+  .st-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .st-invite {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .st-invite > button {
+    align-self: flex-start;
+  }
+  .st-save-status {
+    max-width: 90px;
+    font-size: 11px;
+  }
+  .st-dialog .dialog-foot {
+    padding: 14px 18px;
+  }
+  .st-billing-summary {
+    gap: 24px;
+  }
+}

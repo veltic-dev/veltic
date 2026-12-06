@@ -1,0 +1,122 @@
+name: veltic
+
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395
+    restart: unless-stopped
+    # If the host runs out of memory, the kernel kills workspace processes first
+    # (they run with oom_score_adj 1000), never Postgres or Veltic.
+    oom_score_adj: -900
+    environment:
+      POSTGRES_DB: veltic
+      POSTGRES_USER: veltic
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U veltic -d veltic]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    networks: [backend]
+
+  veltic:
+    image: ghcr.io/${VELTIC_IMAGE_OWNER:-veltic-dev}/veltic:${VELTIC_VERSION:-v0.1.0}
+    restart: unless-stopped
+    oom_score_adj: -800
+    environment:
+      VELTIC_DOMAIN: ${VELTIC_DOMAIN:?Set VELTIC_DOMAIN in .env}
+      VELTIC_VERSION: ${VELTIC_VERSION:-v0.1.0}
+      DATABASE_URL: postgres://veltic:${POSTGRES_PASSWORD}@postgres:5432/veltic
+      SANDBOX_DRIVER: runner
+      RUNNER_CONTROL_ORIGIN: ${RUNNER_CONTROL_ORIGIN:-http://veltic:8787}
+      VELTIC_DEFAULT_RUNNING_PER_MEMBER: ${VELTIC_DEFAULT_RUNNING_PER_MEMBER:-3}
+      VELTIC_DEFAULT_RUNNING_PER_ORG: ${VELTIC_DEFAULT_RUNNING_PER_ORG:-10}
+      VELTIC_DEFAULT_STARTS_PER_MEMBER_HOUR: ${VELTIC_DEFAULT_STARTS_PER_MEMBER_HOUR:-30}
+      VELTIC_DEFAULT_STARTS_PER_ORG_HOUR: ${VELTIC_DEFAULT_STARTS_PER_ORG_HOUR:-100}
+      VELTIC_DEFAULT_WORKSPACES_PER_MEMBER: ${VELTIC_DEFAULT_WORKSPACES_PER_MEMBER:-20}
+      VELTIC_DEFAULT_MANAGED_IDLE_MINUTES: ${VELTIC_DEFAULT_MANAGED_IDLE_MINUTES:-120}
+      MODEL_MODE: live
+      VELTIC_HOSTS: "on"
+      VELTIC_GIT_ORIGIN: https://${VELTIC_DOMAIN}
+      INTEGRATION_BROKER_ORIGIN: https://${VELTIC_DOMAIN}
+      API_TRUSTED_PROXIES: ${VELTIC_CADDY_IP:-172.30.212.10}/32
+      RUNNER_ENROLLMENT_FILE: /data/instance/runner/runner-enrollment
+    volumes:
+      - veltic-data:/data
+      - runner-enrollment:/data/instance/runner
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [control, backend, egress]
+
+  runner:
+    image: ghcr.io/${VELTIC_IMAGE_OWNER:-veltic-dev}/veltic-runner:${VELTIC_VERSION:-v0.1.0}
+    restart: unless-stopped
+    oom_score_adj: -800
+    environment:
+      RUNNER_API_URL: http://veltic:8787
+      RUNNER_ENROLLMENT_FILE: /enrollment/runner-enrollment
+      RUNNER_STATE_FILE: /runner-data/state.json
+      RUNNER_NETWORK: ${VELTIC_EGRESS_NETWORK:-veltic-egress}
+      RUNNER_LEGACY_NETWORK: ${VELTIC_NETWORK:-veltic-control}
+      RUNNER_RUNTIME: ${RUNNER_RUNTIME:-}
+      SANDBOX_MEMORY_MB: ${SANDBOX_MEMORY_MB:-2048}
+      SANDBOX_DISK_MB: ${SANDBOX_DISK_MB:-10240}
+      RUNNER_MAX_WORKSPACES: ${RUNNER_MAX_WORKSPACES:-10}
+      RUNNER_MEMORY_MB: ${RUNNER_MEMORY_MB:-}
+      SANDBOX_RESERVE_MB: ${SANDBOX_RESERVE_MB:-}
+      RUNNER_HEADROOM_MB: ${RUNNER_HEADROOM_MB:-}
+      SANDBOX_IMAGE: ghcr.io/${VELTIC_IMAGE_OWNER:-veltic-dev}/veltic-sandbox:${VELTIC_VERSION:-v0.1.0}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - runner-enrollment:/enrollment:ro
+      - runner-data:/runner-data
+    depends_on:
+      veltic:
+        condition: service_healthy
+    # The runner reaches each workspace's egress sidecar by name on the egress network.
+    networks: [control, egress]
+
+  caddy:
+    image: caddy:2-alpine@sha256:78bd35025c7ba85961dd149ae670315129954e77abe2383ac47c89106b35ade9
+    restart: unless-stopped
+    oom_score_adj: -500
+    environment:
+      VELTIC_DOMAIN: ${VELTIC_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL in .env}
+      CADDY_GLOBAL_OPTIONS: ${CADDY_GLOBAL_OPTIONS:-}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    depends_on:
+      veltic:
+        condition: service_healthy
+    networks:
+      control:
+        ipv4_address: ${VELTIC_CADDY_IP:-172.30.212.10}
+
+networks:
+  control:
+    name: ${VELTIC_NETWORK:-veltic-control}
+    ipam:
+      config:
+        - subnet: ${VELTIC_SUBNET:-172.30.212.0/24}
+          ip_range: ${VELTIC_DYNAMIC_RANGE:-172.30.212.128/25}
+  backend:
+    internal: true
+  egress:
+    name: ${VELTIC_EGRESS_NETWORK:-veltic-egress}
+
+volumes:
+  postgres-data:
+  veltic-data:
+  runner-data:
+  runner-enrollment:
+  caddy-data:
+  caddy-config:

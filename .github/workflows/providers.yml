@@ -1,0 +1,47 @@
+name: Model providers
+# Real, capped calls through the metered gateway for each provider whose key is a
+# repository secret. Run it by hand before a release; release tags run it too.
+# Providers without a secret print "not tested" and do not fail the job.
+on:
+  workflow_dispatch:
+    inputs:
+      providers:
+        description: "Providers to check (space-separated; empty for all)"
+        required: false
+        default: ""
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: veltic
+          POSTGRES_PASSWORD: veltic
+          POSTGRES_DB: veltic
+        ports:
+          - 54329:5432
+        options: --health-cmd "pg_isready -U veltic" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Smoke-test providers
+        env:
+          SMOKE_DATABASE_URL: postgres://veltic:veltic@127.0.0.1:54329/veltic
+          FIREWORKS_API_KEY: ${{ secrets.FIREWORKS_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          PROVIDERS: ${{ github.event.inputs.providers }}
+        run: pnpm smoke:providers $PROVIDERS

@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "The main window may talk to the app's own commands, which are the only way it reaches the daemon.",
+  "windows": ["main"],
+  "permissions": ["core:default"]
+}

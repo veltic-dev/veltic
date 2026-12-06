@@ -1,0 +1,21 @@
+{
+  "name": "e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "browser:server": "node browser-server.mjs",
+    "test": "playwright test -c playwright.mvp.config.ts",
+    "test:mockups": "playwright test -c playwright.mvp.config.ts",
+    "test:mockups:strict": "playwright test -c playwright.mvp.config.ts",
+    "test:app": "playwright test -c app/playwright.config.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.55.0",
+    "@types/pg": "catalog:",
+    "tsx": "catalog:"
+  },
+  "dependencies": {
+    "@veltic/db": "workspace:*",
+    "pg": "catalog:"
+  }
+}

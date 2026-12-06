@@ -1,0 +1,61 @@
+{
+  "name": "@veltic/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env.local src/main.ts",
+    "start": "tsx src/main.ts",
+    "admin": "tsx src/admin.ts",
+    "typecheck": "tsc -p .",
+    "test": "vitest run",
+    "git:backfill": "tsx --env-file-if-exists=../../.env.local src/git-backfill.ts"
+  },
+  "dependencies": {
+    "@fastify/cors": "catalog:",
+    "@fastify/swagger": "catalog:",
+    "@modelcontextprotocol/fastify": "2.0.1",
+    "@modelcontextprotocol/node": "2.1.2",
+    "@modelcontextprotocol/server": "2.4.0",
+    "@opentelemetry/api": "1.9.0",
+    "@opentelemetry/exporter-metrics-otlp-http": "0.215.0",
+    "@opentelemetry/exporter-trace-otlp-http": "0.215.0",
+    "@opentelemetry/otlp-exporter-base": "0.215.0",
+    "@opentelemetry/otlp-transformer": "0.215.0",
+    "@opentelemetry/resources": "2.7.0",
+    "@opentelemetry/sdk-metrics": "2.7.0",
+    "@opentelemetry/sdk-trace-base": "2.7.0",
+    "@opentelemetry/semantic-conventions": "1.43.0",
+    "@tanstack/ai": "catalog:",
+    "@trpc/server": "catalog:",
+    "@veltic/agents": "workspace:*",
+    "@veltic/board": "workspace:*",
+    "@veltic/db": "workspace:*",
+    "@veltic/gateway": "workspace:*",
+    "@veltic/gitsvc": "workspace:*",
+    "@veltic/sandbox": "workspace:*",
+    "@veltic/shared": "workspace:*",
+    "better-auth": "catalog:",
+    "drizzle-orm": "catalog:",
+    "fastify": "catalog:",
+    "fastify-type-provider-zod": "catalog:",
+    "nodemailer": "10.3.1",
+    "openapi-types": "catalog:",
+    "web-push": "3.6.7",
+    "ws": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/pg": "catalog:",
+    "@types/web-push": "3.6.4",
+    "@types/ws": "catalog:",
+    "pg": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

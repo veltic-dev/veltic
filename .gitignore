@@ -1,0 +1,24 @@
+node_modules/
+dist/
+.DS_Store
+.env
+.env.*
+!.env.example
+data/
+e2e/test-results/
+e2e/playwright-report/
+e2e/.playwright-runtime/
+e2e/.playwright-browsers/
+.claude/settings.local.json
+e2e/test-results-mvp/
+e2e/test-results-app/
+
+# Veltic Host (Rust)
+apps/host/target/
+apps/host/app/src-tauri/binaries/
+apps/host/app/src-tauri/gen/
+
+# Local secrets
+*.key
+*-key.txt
+

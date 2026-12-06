@@ -1,0 +1,228 @@
+.env-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.env-dialog .dialog-head,
+.env-dialog .dialog-foot {
+  flex-shrink: 0;
+}
+.env-dialog .dialog-body {
+  min-height: 0;
+  overflow: auto;
+}
+.env-account-line,
+.env-dialog-context,
+.env-cost-row,
+.env-service-list > div,
+.env-setup-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.env-account-line {
+  padding: 0 0 18px;
+  color: var(--secondary);
+  font-size: 12px;
+}
+.env-account-line strong {
+  color: var(--text);
+  font-weight: 600;
+}
+.env-dialog-context {
+  margin-bottom: 16px;
+}
+.env-dialog-context > strong {
+  overflow-wrap: anywhere;
+}
+.env-service-list {
+  margin: 18px 0;
+  border-block: 1px solid var(--border-soft);
+}
+.env-service-list > div {
+  padding: 10px 0;
+  font-size: 12px;
+}
+.env-service-list > div + div {
+  border-top: 1px solid var(--border-soft);
+}
+.env-service-list span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.env-service-list code {
+  color: var(--secondary);
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+.env-details {
+  margin: 14px 0;
+  color: var(--secondary);
+}
+.env-details summary {
+  cursor: pointer;
+  font-size: 13px;
+  padding: 5px 0;
+}
+.env-details[open] summary {
+  margin-bottom: 10px;
+}
+.env-details form {
+  margin-top: 10px;
+}
+.env-steps {
+  margin: 18px 0;
+  padding: 0;
+  list-style: none;
+}
+.env-steps li {
+  display: grid;
+  gap: 5px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.env-steps li > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+}
+.env-steps li > span svg {
+  color: var(--green);
+}
+.env-steps small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.env-steps .button {
+  justify-self: start;
+  margin-top: 5px;
+}
+.env-steps .env-attention > span svg {
+  color: var(--amber);
+}
+.env-log {
+  padding: 10px;
+  background: var(--terminal);
+  color: var(--amber);
+  font-size: 12px;
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.env-choice-list {
+  display: grid;
+  gap: 8px;
+}
+.env-choice-list .button {
+  justify-content: space-between;
+  text-align: left;
+}
+.env-choice-list small,
+.env-cost-row small {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 400;
+}
+.env-cost-list {
+  margin-block: 16px;
+}
+.env-cost-row {
+  padding: 11px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 12px;
+}
+.env-cost-row > div {
+  flex: 1;
+  min-width: 0;
+}
+.env-cost-row a {
+  font-size: 13px;
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+.env-cost-row > span {
+  white-space: nowrap;
+  color: var(--secondary);
+}
+.env-simulation {
+  margin-top: 18px;
+  border-top: 1px solid var(--border-soft);
+  padding-top: 14px;
+}
+.env-simulation .button {
+  margin: 8px 6px 8px 0;
+}
+.env-simulation [role="status"] {
+  color: var(--amber);
+  font-size: 12px;
+}
+.env-guide {
+  padding-block: 8px 16px;
+}
+.env-guide h3 {
+  margin: 10px 0 5px;
+}
+.env-deploy-steps {
+  padding-left: 20px;
+  font-size: 13px;
+}
+.env-deploy-steps li {
+  margin: 8px 0;
+}
+.env-setup-banner {
+  padding: 9px 24px;
+  border-bottom: 1px solid var(--border);
+  color: var(--amber);
+  font-size: 12px;
+}
+.env-setup-banner > span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.env-usage-note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+.dialog-body .env-demo-note {
+  margin-top: 16px;
+}
+@media (max-width: 600px) {
+  .env-account-line {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .env-account-line > span {
+    flex: 1 1 200px;
+  }
+  .env-account-line > span > .muted {
+    display: block;
+  }
+  .env-cost-row {
+    flex-wrap: wrap;
+  }
+  .env-cost-row > div {
+    flex-basis: 55%;
+  }
+  .env-setup-banner {
+    padding-inline: 14px;
+    flex-wrap: wrap;
+  }
+  .env-service-list > div {
+    align-items: flex-start;
+  }
+  .env-service-list code {
+    max-width: 62%;
+  }
+  .env-usage-note {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+}

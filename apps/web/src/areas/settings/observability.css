@@ -1,0 +1,153 @@
+.observability-settings .st-intro {
+  margin-bottom: 18px !important;
+}
+.observability-status {
+  margin: -6px 0 22px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.observability-status.retrying {
+  color: var(--amber);
+}
+.observability-headers {
+  padding-block: 18px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.observability-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+.observability-heading h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+}
+.observability-header {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 28px;
+  gap: 12px;
+  align-items: start;
+}
+.observability-header .field {
+  min-width: 0;
+  margin-bottom: 12px;
+}
+.observability-header input {
+  width: 100%;
+}
+.observability-remove {
+  margin-top: 25px;
+}
+.observability-saved-value {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 34px;
+  gap: 8px;
+}
+.observability-saved-value > span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+}
+.observability-capture {
+  display: flex;
+  gap: 18px;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 18px;
+}
+.observability-capture .hs-switch-track {
+  flex-shrink: 0;
+}
+.observability-test-result {
+  color: var(--secondary);
+  font-size: 12px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.observability-test-result.delivered {
+  color: var(--green);
+}
+.observability-disable {
+  color: var(--red);
+  margin-top: 12px;
+}
+@media (max-width: 759px) {
+  .st-dialog .dialog-foot:has([name="observabilityAction"]) {
+    flex-wrap: wrap;
+  }
+  .st-dialog .dialog-foot:has([name="observabilityAction"]) .st-save-status {
+    flex-basis: 100%;
+    max-width: none;
+  }
+  .st-dialog .dialog-foot:has([name="observabilityAction"]) .st-save-status:empty {
+    display: none;
+  }
+  .st-dialog .dialog-foot:has([name="observabilityAction"]) > .button:first-of-type {
+    margin-left: auto;
+  }
+  .observability-header {
+    grid-template-columns: minmax(0, 1fr) 44px;
+    gap: 0 8px;
+    padding-block: 6px;
+  }
+  .observability-header > .field {
+    grid-column: 1;
+  }
+  .observability-remove {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 44px;
+    min-height: 44px;
+    margin-top: 22px;
+  }
+  .observability-settings input {
+    min-height: 44px;
+    font-size: 16px !important;
+  }
+  .observability-settings :is(.link-button, .button),
+  .observability-saved-value {
+    min-height: 44px;
+  }
+  .observability-capture {
+    gap: 12px;
+  }
+}
+
+.observability-column-labels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) 28px;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+}
+.observability-header .saved-secret {
+  min-height: 34px;
+}
+.observability-test-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+@media (max-width: 759px) {
+  .observability-column-labels {
+    display: none;
+  }
+  .observability-header > .saved-secret {
+    grid-column: 1;
+  }
+  .observability-test-actions {
+    flex-basis: 100%;
+    justify-content: flex-end;
+  }
+}

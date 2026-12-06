@@ -1,0 +1,102 @@
+title = "Veltic test fixtures"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "RFC 8291 browser-push test vector"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)e2e/app/push\-channels\.spec\.ts$''']
+regexes = ['''^BTBZMqHH6r4Tts7J_aSIgg$''']
+
+[[allowlists]]
+description = "Seeded mock-mode repository commit SHA, not an API key"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)apps/ios/VelticKit/Tests/VelticKitTests/Fixtures/real\-workspaces\.json$''']
+regexes = ['''^cc498dfb1406cdae5621e7c5bfdb6cf09d48b563$''']
+
+[[allowlists]]
+description = "RFC 8291 browser-push test vector"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)apps/api/test/push\-channels\.test\.ts$''']
+regexes = ['''^BCVxsr7N_eNgVRqvHtD0zTZsEc6\-VV\-JvLexhqUzORcxaOzi6\-AYWXvTBHm4bjyPjs7Vd8pZGH6SRpkNtoIAiw4$''']
+
+[[allowlists]]
+description = "RFC 8291 browser-push test vector"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)apps/api/test/push\-channels\.test\.ts$''']
+regexes = ['''^BTBZMqHH6r4Tts7J_aSIgg$''']
+
+[[allowlists]]
+description = "Literal idempotency header test value"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)apps/ios/VelticKit/Tests/VelticKitTests/IdempotencyTests\.swift$''']
+regexes = ['''^key\-12345678$''']
+
+[[allowlists]]
+description = "Deterministic mock workspace UUID"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)apps/ios/VelticKit/Sources/VelticKit/Mock/MockData\.swift$''']
+regexes = ['''^8a1d2c3b\-4e5f\-4a6b\-8c7d\-9e0f1a2b3c03$''']
+
+[[allowlists]]
+description = "Synthetic credential used to exercise the composer guard"
+targetRules = ["stripe-access-token"]
+condition = "AND"
+paths = ['''(^|/)e2e/app/secrets\-agent\.spec\.ts$''']
+regexes = ['''^sk_live_[u]iSecretGuardExample12345$''']
+
+[[allowlists]]
+description = "Bare PEM header followed by TypeScript, no private key payload"
+targetRules = ["private-key"]
+condition = "AND"
+paths = ['''(^|/)apps/api/src/domains/product/security\.test\.ts$''']
+regexes = ['''^-----BEGIN PRIVATE KEY-----",\n\s+`SERVICE_KEY=''']
+
+[[allowlists]]
+description = "Synthetic Stripe credential used to test prefix redaction"
+targetRules = ["stripe-access-token"]
+condition = "AND"
+paths = ['''(^|/)packages/agents/src/live/secrets\.test\.ts$''']
+regexes = ['''^sk_test_[a]bcdefghijklmnop$''']
+
+[[allowlists]]
+description = "Synthetic OpenRouter credential used to test provider detection"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)packages/shared/src/domain/secrets\.test\.ts$''']
+regexes = ['''^sk\-or\-v1\-fixture$''']
+
+[[allowlists]]
+description = "Synthetic credential used to test metadata-only recording"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)packages/sandbox/src/mcp\.test\.ts$''']
+regexes = ['''^must\-never\-be\-recorded\-123456$''']
+
+[[allowlists]]
+description = "Static cross-language protocol fixture token"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)packages/shared/fixtures/host\-protocol/server\-request\-start\.json$''']
+regexes = ['''^Zk3n9QbV0xYp2LmT6rW8sA1dF4gH7jK0$''']
+
+[[allowlists]]
+description = "Static cross-language protocol fixture token"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)packages/shared/fixtures/host\-protocol/enroll\-result\.json$''']
+regexes = ['''^vh_3q9XcV2pL8mN4rT6yW1zA5bC7dE0fG2hJ4kM6nP8$''']
+
+[[allowlists]]
+description = "Local-storage preference key, not an API key"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''(^|/)mockups\-mvp/appearance\.js$''']
+regexes = ['''^veltic\.mvp\.appearance\.v1$''']

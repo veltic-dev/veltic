@@ -1,0 +1,11 @@
+.product-suggestion-by .link-button {
+  color: inherit;
+  font-size: inherit;
+  text-align: start;
+}
+
+@media (max-width: 760px) {
+  .product-suggestion-by .link-button {
+    min-height: 44px;
+  }
+}

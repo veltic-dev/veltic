@@ -1,0 +1,283 @@
+import { z } from "zod";
+import { id, revision } from "../domain/common.ts";
+import { MAX_IMPORT_REPOSITORIES } from "../domain/projects.ts";
+import {
+  appSetup,
+  codeExport,
+  connection,
+  connectionScope,
+  githubRemote,
+  idlePolicy,
+  REPO_STACKS,
+  repoName,
+  repoSource,
+  repository,
+  repositoryWithFiles,
+  setupProfileId,
+  startupCommands,
+  usageSummary,
+  workspaceEstimate,
+} from "../domain/repos.ts";
+import { idempotencyKey, mutation, query } from "./helpers.ts";
+
+/* Repositories are shared with project members; GitHub sync is managed by any member and
+   only ever carries the published branch. App setup, connections, usage and idle policy are
+   private to the caller. */
+export const repoContracts = {
+  /* Multi-repository import */
+  importRepos: mutation({
+    name: "repos.import",
+    path: "/projects/:projectId/repositories/import",
+    summary: "Import several GitHub repositories through durable jobs",
+    scope: "project",
+    input: z.object({
+      projectId: id,
+      remotes: z
+        .array(githubRemote)
+        .min(1)
+        .max(MAX_IMPORT_REPOSITORIES, "Import up to 10 repositories at a time.")
+        .refine(
+          (remotes) => new Set(remotes.map((remote) => remote.toLowerCase())).size === remotes.length,
+          "Choose each repository only once.",
+        ),
+      idempotencyKey,
+    }),
+    output: z.array(repository),
+  }),
+  listRepos: query({
+    name: "repos.list",
+    path: "/projects/:projectId/repositories",
+    summary: "A project's repositories hosted in Veltic",
+    scope: "project",
+    input: z.object({ projectId: id }),
+    output: z.array(repository),
+  }),
+  getRepo: query({
+    name: "repos.get",
+    path: "/repositories/:repoId",
+    summary: "A repository's published main, with its files",
+    scope: "project",
+    input: z.object({ repoId: id }),
+    output: repositoryWithFiles,
+  }),
+  exportCode: query({
+    name: "repos.exportCode",
+    path: "/repositories/:repoId/export",
+    summary: "A source archive of a repository's published revision",
+    scope: "project",
+    input: z.object({ repoId: id }),
+    output: codeExport,
+  }),
+  createRepo: mutation({
+    name: "repos.create",
+    path: "/projects/:projectId/repositories",
+    summary: "Create a repository hosted in Veltic, or import one from GitHub",
+    scope: "project",
+    input: z
+      .object({
+        projectId: id,
+        source: repoSource,
+        name: repoName.optional(),
+        remote: githubRemote.optional(),
+        stack: z.enum(REPO_STACKS).default("React · TypeScript"),
+        template: setupProfileId.optional(),
+        idempotencyKey,
+      })
+      .refine((v) => (v.source === "github" ? Boolean(v.remote) : Boolean(v.name)), {
+        message: "A new repository needs a name; an import needs owner/repository.",
+      }),
+    output: repository,
+  }),
+  updateRepo: mutation({
+    name: "repos.update",
+    path: "/repositories/:repoId",
+    summary: "Rename a repository or change its description",
+    scope: "project",
+    input: z.object({
+      repoId: id,
+      name: repoName,
+      description: z.string().trim().max(200),
+      expectedRevision: revision,
+      idempotencyKey,
+    }),
+    output: repository,
+  }),
+  // GitHub review mirrors
+  setReviewMirror: mutation({
+    name: "repos.setReviewMirror",
+    path: "/repositories/:repoId/github/review-mirror",
+    summary: "Choose whether published reviews open draft GitHub pull requests",
+    scope: "project",
+    input: z.object({ repoId: id, enabled: z.boolean(), expectedRevision: revision, idempotencyKey }),
+    output: repository,
+  }),
+  syncGithub: mutation({
+    name: "repos.syncGithub",
+    path: "/repositories/:repoId/github/sync",
+    summary: "Connect GitHub and sync the published branch, or sync it again",
+    scope: "project",
+    input: z.object({ repoId: id, remote: githubRemote, expectedRevision: revision, idempotencyKey }),
+    output: repository,
+  }),
+  disconnectGithub: mutation({
+    name: "repos.disconnectGithub",
+    path: "/repositories/:repoId/github/disconnect",
+    summary: "Stop syncing with GitHub; the Veltic repository stays",
+    scope: "project",
+    input: z.object({ repoId: id, expectedRevision: revision, idempotencyKey }),
+    output: repository,
+  }),
+  restoreGithub: mutation({
+    name: "repos.restoreGithub",
+    path: "/repositories/:repoId/github/restore",
+    summary: "Undo a GitHub disconnect",
+    scope: "project",
+    input: z.object({ repoId: id, expectedRevision: revision, idempotencyKey }),
+    output: repository,
+  }),
+  checkGithub: mutation({
+    name: "repos.checkGithub",
+    path: "/repositories/:repoId/github/check",
+    summary: "Check GitHub for commits that aren't in Veltic, without pushing",
+    scope: "project",
+    input: z.object({ repoId: id, expectedRevision: revision, idempotencyKey }),
+    output: repository,
+  }),
+  simulateGithubPush: mutation({
+    name: "repos.simulateGithubPush",
+    path: "/repositories/:repoId/github/simulate-push",
+    summary:
+      "Simulate a teammate pushing to GitHub while published main moved, so the branches diverge (mock mode only)",
+    scope: "project",
+    input: z.object({ repoId: id, expectedRevision: revision, idempotencyKey }),
+    output: repository,
+  }),
+  getAppSetup: query({
+    name: "repos.appSetup",
+    path: "/repositories/:repoId/app-setup",
+    summary: "Your private app setup for a repository",
+    scope: "owner",
+    input: z.object({ repoId: id }),
+    output: appSetup,
+  }),
+  chooseSetupExample: mutation({
+    name: "repos.chooseSetupExample",
+    path: "/repositories/:repoId/app-setup/example",
+    summary: "Start your app setup from one of the setup examples",
+    scope: "owner",
+    input: z.object({ repoId: id, profile: setupProfileId, expectedRevision: revision, idempotencyKey }),
+    output: appSetup,
+  }),
+  saveStartupCommands: mutation({
+    name: "repos.saveStartupCommands",
+    path: "/repositories/:repoId/app-setup/commands",
+    summary: "Save app processes, install and check commands, or share a project default",
+    scope: "owner",
+    input: startupCommands.extend({ repoId: id, expectedRevision: revision, idempotencyKey }),
+    output: appSetup,
+  }),
+  resolveSetupStep: mutation({
+    name: "repos.resolveSetupStep",
+    path: "/repositories/:repoId/app-setup/resolve",
+    summary: "Use a sample secret, prepare the demo database or add the demo build script",
+    scope: "owner",
+    input: z.object({
+      repoId: id,
+      step: z.enum(["secret", "database", "build"]),
+      expectedRevision: revision,
+      idempotencyKey,
+    }),
+    output: appSetup,
+  }),
+  runSetupChecks: mutation({
+    name: "repos.runSetupChecks",
+    path: "/repositories/:repoId/app-setup/check",
+    summary: "Check configuration, database and build, then start the app services",
+    scope: "owner",
+    input: z.object({ repoId: id, expectedRevision: revision, idempotencyKey }),
+    output: appSetup,
+  }),
+  getConnection: query({
+    name: "repos.connection",
+    path: "/projects/:projectId/connection",
+    summary: "Your sample issue and docs connection in a project",
+    scope: "owner",
+    input: z.object({ projectId: id }),
+    output: connection,
+  }),
+  connect: mutation({
+    name: "repos.connect",
+    path: "/projects/:projectId/connection",
+    summary: "Connect your sample account to one repository, or change its scope",
+    scope: "owner",
+    input: z.object({
+      projectId: id,
+      repoId: id,
+      scope: connectionScope,
+      expectedRevision: revision,
+      idempotencyKey,
+    }),
+    output: connection,
+  }),
+  setConnectionStatus: mutation({
+    name: "repos.setConnectionStatus",
+    path: "/projects/:projectId/connection/status",
+    summary: "Disconnect your sample account, or simulate its access expiring",
+    scope: "owner",
+    input: z.object({
+      projectId: id,
+      status: z.enum(["expired", "disconnected"]),
+      expectedRevision: revision,
+      idempotencyKey,
+    }),
+    output: connection,
+  }),
+  importIssue: mutation({
+    name: "repos.importIssue",
+    path: "/projects/:projectId/connection/import-issue",
+    summary: "Import the connected sample issue as a shared task",
+    scope: "owner",
+    input: z.object({ projectId: id, idempotencyKey }),
+    output: z.object({ taskId: id, taskKey: z.string(), created: z.boolean() }),
+  }),
+  sendGuide: mutation({
+    name: "repos.sendGuide",
+    path: "/projects/:projectId/connection/send-guide",
+    summary: "Add the connected sample guide to one of your agents' conversations",
+    scope: "owner",
+    input: z.object({ projectId: id, workspaceId: id, idempotencyKey }),
+    output: z.object({ workspaceId: id }),
+  }),
+  getUsage: query({
+    name: "repos.usage",
+    path: "/me/usage",
+    summary: "Your usage and compute and storage estimates across your own workspaces",
+    scope: "account",
+    input: z.object({}),
+    output: usageSummary,
+  }),
+  getIdlePolicy: query({
+    name: "repos.idlePolicy",
+    path: "/workspaces/:workspaceId/idle-policy",
+    summary: "One of your workspaces' estimates and idle policy",
+    scope: "owner",
+    input: z.object({ workspaceId: id }),
+    output: workspaceEstimate,
+  }),
+  setIdlePolicy: mutation({
+    name: "repos.setIdlePolicy",
+    path: "/workspaces/:workspaceId/idle-policy",
+    summary: "Choose what happens when one of your workspaces is idle",
+    scope: "owner",
+    input: z.object({ workspaceId: id, policy: idlePolicy, expectedRevision: revision, idempotencyKey }),
+    output: workspaceEstimate,
+  }),
+  simulateIdle: mutation({
+    name: "repos.simulateIdle",
+    path: "/workspaces/:workspaceId/idle-policy/simulate",
+    summary: "Apply your saved idle policy now, as if the workspace had been idle (mock mode only)",
+    scope: "owner",
+    input: z.object({ workspaceId: id, idempotencyKey }),
+    output: workspaceEstimate,
+  }),
+};

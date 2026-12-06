@@ -1,0 +1,312 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+
+script_directory=$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")
+if [[ -f "$script_directory/.veltic-managed" ]]; then default_directory=$script_directory; else default_directory=/opt/veltic; fi
+VELTIC_DIR=${VELTIC_DIR:-$default_directory}
+COMPOSE_FILE=${VELTIC_COMPOSE_FILE:-$VELTIC_DIR/docker-compose.yml}
+ENV_FILE=${VELTIC_ENV_FILE:-$VELTIC_DIR/.env}
+declare -a restart_services=() paused_containers=()
+resume_on_exit=1
+temporary=
+gpg_directory=
+backup_passphrase=
+
+die() { printf 'veltic: %s\n' "$*" >&2; exit 1; }
+compose() { docker compose --project-name veltic --env-file "$ENV_FILE" -f "$COMPOSE_FILE" "$@"; }
+env_value() { awk -F= -v key="$1" '$1 == key {sub(/^[^=]*=/, ""); print; exit}' "$ENV_FILE"; }
+
+cleanup() {
+  local status=$?
+  trap - EXIT
+  if ((resume_on_exit)); then
+    for container in "${paused_containers[@]}"; do docker unpause "$container" >/dev/null || status=1; done
+    if ((${#restart_services[@]})); then compose up -d "${restart_services[@]}" >/dev/null || status=1; fi
+  fi
+  if [[ -n "$gpg_directory" ]]; then
+    gpgconf --homedir "$gpg_directory" --kill gpg-agent >/dev/null 2>&1 || true
+    rm -rf -- "$gpg_directory"
+  fi
+  if [[ -n "$temporary" && -d "$temporary" ]]; then rm -rf -- "$temporary"; fi
+  exit "$status"
+}
+
+check_install() {
+  local container directory containers
+  [[ -f "$ENV_FILE" && -f "$COMPOSE_FILE" ]] || die "Installation not found at $VELTIC_DIR."
+  [[ -f "$VELTIC_DIR/.veltic-managed" ]] || die "Refusing an installation without .veltic-managed ownership marker."
+  command -v docker >/dev/null || die 'Docker is required.'
+  docker compose version >/dev/null || die 'The Docker Compose plugin is required.'
+  containers=$(docker ps -aq --filter label=com.docker.compose.project=veltic)
+  for container in $containers; do
+    directory=$(docker inspect -f '{{index .Config.Labels "com.docker.compose.project.working_dir"}}' "$container")
+    [[ "$directory" == "$(readlink -f -- "$VELTIC_DIR")" ]] || die "The veltic project belongs to $directory, not $VELTIC_DIR."
+  done
+  compose config --quiet
+  exec 9>"$VELTIC_DIR/.operation.lock"
+  flock -n 9 || die 'Another Veltic backup, restore, or update is running.'
+  trap cleanup EXIT
+}
+
+quiesce() {
+  local service container network workspace internal member label instance containers members
+  for service in runner veltic; do
+    if [[ -n "$(compose ps --status running -q "$service")" ]]; then restart_services+=("$service"); fi
+  done
+  compose stop runner veltic >/dev/null
+  network=$(env_value VELTIC_EGRESS_NETWORK)
+  network=${network:-veltic-egress}
+  containers=$(docker network inspect -f '{{range $id, $container := .Containers}}{{println $id}}{{end}}' "$network")
+  # Only sidecars attached to this installation can identify its workspace networks.
+  while IFS= read -r container; do
+    [[ -n "$container" ]] || continue
+    workspace=$(docker inspect -f '{{index .Config.Labels "veltic.workspace"}}' "$container")
+    internal=$(docker inspect -f '{{index .Config.Labels "veltic.egress-network"}}' "$container")
+    instance=$(docker inspect -f '{{index .Config.Labels "veltic.runner-instance"}}' "$container")
+    [[ "$instance" == 'a87a1912-286c-4eaf-9736-a447530da880' ]] || continue
+    [[ "$workspace" != '<no value>' && -n "$workspace" && "$internal" != '<no value>' && -n "$internal" ]] || continue
+    members=$(docker network inspect -f '{{range $id, $container := .Containers}}{{println $id}}{{end}}' "$internal")
+    while IFS= read -r member; do
+      [[ -n "$member" ]] || continue
+      label=$(docker inspect -f '{{index .Config.Labels "veltic.workspace"}}' "$member")
+      [[ "$label" == "$workspace" ]] || die "Unexpected container in workspace network $internal."
+      instance=$(docker inspect -f '{{index .Config.Labels "veltic.runner-instance"}}' "$member")
+      [[ "$instance" == 'a87a1912-286c-4eaf-9736-a447530da880' ]] || die "Unexpected runner in workspace network $internal."
+      if [[ "$(docker inspect -f '{{.State.Running}} {{.State.Paused}}' "$member")" == 'true false' ]]; then
+        docker pause "$member" >/dev/null
+        paused_containers+=("$member")
+      fi
+    done <<<"$members"
+  done <<<"$containers"
+}
+
+read_passphrase() {
+  local passphrase_file=${1:-} confirmation
+  command -v gpg >/dev/null || die 'GnuPG is required for encrypted backups (install the gnupg package).'
+  command -v gpgconf >/dev/null || die 'gpgconf is required for encrypted backups.'
+  if [[ -n "$passphrase_file" ]]; then
+    [[ -f "$passphrase_file" && ! -L "$passphrase_file" ]] || die 'Passphrase file must be a regular file.'
+    [[ "$(stat -c %a "$passphrase_file")" =~ ^[46]00$ ]] || die 'Passphrase file must have mode 0400 or 0600.'
+    IFS= read -r backup_passphrase <"$passphrase_file" || [[ -n "$backup_passphrase" ]]
+  else
+    [[ -t 0 ]] || die 'Use --passphrase-file with a mode-0600 file for unattended encryption or restore.'
+    read -r -s -p 'Backup passphrase: ' backup_passphrase
+    printf '\n' >&2
+    if [[ "${2:-}" == confirm ]]; then
+      read -r -s -p 'Confirm passphrase: ' confirmation
+      printf '\n' >&2
+      [[ "$backup_passphrase" == "$confirmation" ]] || die 'Passphrases do not match.'
+    fi
+  fi
+  [[ ${#backup_passphrase} -ge 12 ]] || die 'Use a backup passphrase of at least 12 characters.'
+  gpg_directory=$(mktemp -d)
+}
+
+crypt() {
+  gpg --no-options --homedir "$gpg_directory" --batch --yes --pinentry-mode loopback \
+    --no-symkey-cache --passphrase-fd 3 "$@" 3<<<"$backup_passphrase"
+}
+
+backup() {
+  local destination='' encrypt=0 passphrase_file='' suffix='' format=1 created
+  while (($#)); do
+    case $1 in
+      --encrypt) encrypt=1; shift ;;
+      --passphrase-file) (($# >= 2)) || die 'Missing passphrase file.'; passphrase_file=$2; shift 2 ;;
+      --*) die "Unknown backup option: $1" ;;
+      *) [[ -z "$destination" ]] || die 'Only one backup directory is allowed.'; destination=$1; shift ;;
+    esac
+  done
+  destination=${destination:-$VELTIC_DIR/backups/$(date -u +%Y%m%dT%H%M%SZ)}
+  [[ ! -e "$destination" ]] || die "Backup destination exists: $destination"
+  if ((encrypt)); then read_passphrase "$passphrase_file" confirm; suffix=.gpg; format=2
+  elif [[ -n "$passphrase_file" ]]; then die '--passphrase-file requires --encrypt.'
+  fi
+  mkdir -p -- "$(dirname "$destination")"
+  temporary=$(mktemp -d "$(dirname "$destination")/.veltic-backup.XXXXXX")
+  quiesce
+  if ((encrypt)); then
+    compose exec -T postgres pg_dump -U veltic -d veltic --format=custom --no-owner --no-acl \
+      | crypt --symmetric --cipher-algo AES256 --output "$temporary/database.dump.gpg"
+    compose run --rm --no-deps -T --entrypoint tar veltic -C /data -czf - . \
+      | crypt --symmetric --cipher-algo AES256 --output "$temporary/data.tar.gz.gpg"
+  else
+    compose exec -T postgres pg_dump -U veltic -d veltic --format=custom --no-owner --no-acl >"$temporary/database.dump"
+    compose run --rm --no-deps -T --entrypoint tar veltic -C /data -czf - . >"$temporary/data.tar.gz"
+  fi
+  created=$(date -u +%FT%TZ)
+  printf 'format=%s\ncreated=%s\nversion=%s\n' "$format" "$created" "$(env_value VELTIC_VERSION)" >"$temporary/manifest"
+  (cd "$temporary" && sha256sum "database.dump$suffix" "data.tar.gz$suffix" manifest >SHA256SUMS)
+  mv -- "$temporary" "$destination"
+  temporary=
+  record_backup "$created"
+  printf 'Backup complete: %s\n' "$destination"
+}
+
+# Organization -> Instance shows the last completed backup from this record. It lives on the
+# data volume, outside the archive just taken, and restore keeps the current one.
+record_backup() {
+  printf '{"version":1,"lastAt":"%s"}\n' "$1" | compose run --rm --no-deps -T --entrypoint sh veltic -eu -c '
+    mkdir -p /data/instance
+    cat >/data/instance/.last-backup.json.tmp
+    mv -f /data/instance/.last-backup.json.tmp /data/instance/last-backup.json
+  ' >/dev/null || printf 'veltic: the backup is complete, but its time could not be recorded for Organization -> Instance.\n' >&2
+}
+
+restore() {
+  local source=${1:-} passphrase_file='' confirmed=0 expected data_source
+  (($#)) && shift
+  while (($#)); do
+    case $1 in
+      --yes) confirmed=1; shift ;;
+      --passphrase-file) (($# >= 2)) || die 'Missing passphrase file.'; passphrase_file=$2; shift 2 ;;
+      *) die "Unknown restore option: $1" ;;
+    esac
+  done
+  ((confirmed)) || die 'Usage: veltic restore /absolute/backup/directory --yes [--passphrase-file file] (replaces database and /data).'
+  [[ -d "$source" && "$source" == /* ]] || die 'Restore needs an absolute backup directory.'
+  [[ -f "$source/manifest" ]] || die 'Unknown backup format.'
+  case "$(head -n1 "$source/manifest")" in
+    format=1) expected=$'data.tar.gz\ndatabase.dump\nmanifest' ;;
+    format=2) expected=$'data.tar.gz.gpg\ndatabase.dump.gpg\nmanifest' ;;
+    *) die 'Unknown backup format.' ;;
+  esac
+  [[ "$(wc -l <"$source/SHA256SUMS")" -eq 3 ]] || die 'Invalid checksum manifest.'
+  [[ "$(awk '{print $2}' "$source/SHA256SUMS" | LC_ALL=C sort)" == "$expected" ]] || die 'Unexpected backup entries.'
+  (cd "$source" && sha256sum --check --strict SHA256SUMS) || die 'Backup checksum verification failed.'
+  data_source=$source
+  if [[ "$(head -n1 "$source/manifest")" == format=2 ]]; then
+    read_passphrase "$passphrase_file"
+    temporary=$(mktemp -d)
+    crypt --decrypt --output "$temporary/database.dump" "$source/database.dump.gpg" || die 'Backup decryption failed.'
+    crypt --decrypt --output "$temporary/data.tar.gz" "$source/data.tar.gz.gpg" || die 'Backup decryption failed.'
+    data_source=$temporary
+  fi
+  tar -tzf "$data_source/data.tar.gz" | awk '/(^\/|(^|\/)\.\.(\/|$))/ {bad=1} END {exit bad}' || die 'Unsafe data archive paths.'
+  quiesce
+  # A failed restore stays offline so partial data never appears ready.
+  resume_on_exit=0
+  compose exec -T postgres pg_restore -U veltic -d postgres --clean --create --if-exists --no-owner --no-acl --exit-on-error <"$data_source/database.dump"
+  compose run --rm --no-deps -T --entrypoint sh veltic -eu -c '
+    find /data -mindepth 1 -maxdepth 1 ! -name instance -exec rm -rf -- {} +
+    if [ -d /data/instance ]; then
+      find /data/instance -mindepth 1 -maxdepth 1 ! -name runner ! -name last-backup.json -exec rm -rf -- {} +
+    fi
+    if [ -d /data/instance/runner ]; then
+      find /data/instance/runner -mindepth 1 -maxdepth 1 -exec rm -rf -- {} +
+    fi
+    tar -C /data --exclude=instance/last-backup.json -xzf -
+  ' <"$data_source/data.tar.gz"
+  # Old workspace volumes may disagree with the restored metadata. Leave them stopped.
+  for container in "${paused_containers[@]}"; do
+    docker unpause "$container" >/dev/null
+    docker stop "$container" >/dev/null
+  done
+  paused_containers=()
+  compose up -d postgres veltic runner
+  printf 'Restore complete. Verify health and recover workspaces from their last saved code/app-data backup.\n'
+}
+
+# Undo the last installer update: keep the current state as a backup, put the
+# previous deployment files back and restore the backup taken before the update.
+rollback() {
+  local confirmed=0 source file image images previous_caddy
+  while (($#)); do
+    case $1 in
+      --yes) confirmed=1; shift ;;
+      *) die "Unknown rollback option: $1" ;;
+    esac
+  done
+  ((confirmed)) || die 'Usage: veltic rollback --yes (returns to the previous version and its pre-update backup).'
+  for file in .env docker-compose.yml Caddyfile; do
+    [[ -f "$VELTIC_DIR/$file.previous" ]] || die 'No previous version to roll back to.'
+  done
+  [[ -f "$VELTIC_DIR/.update-backup" ]] || die 'No pre-update backup is recorded; restore one explicitly with veltic restore.'
+  source=$(<"$VELTIC_DIR/.update-backup")
+  [[ -d "$source" && -f "$source/manifest" ]] || die "The pre-update backup is missing: $source"
+  previous() { docker compose --project-name veltic --env-file "$VELTIC_DIR/.env.previous" -f "$VELTIC_DIR/docker-compose.yml.previous" "$@"; }
+  previous config --quiet || die 'The previous deployment files no longer render.'
+  images=$(previous config --images; previous config | awk '$1 == "SANDBOX_IMAGE:" {print $2}')
+  for image in $images; do
+    docker image inspect "$image" >/dev/null 2>&1 || docker pull "$image" >/dev/null || die "The previous image is unavailable: $image"
+  done
+  backup "$VELTIC_DIR/backups/pre-rollback-$(date -u +%Y%m%dT%H%M%SZ)"
+  for file in .env docker-compose.yml Caddyfile; do
+    cp -- "$VELTIC_DIR/$file" "$VELTIC_DIR/$file.rolled-back"
+  done
+  previous_caddy=0
+  cmp -s "$VELTIC_DIR/Caddyfile" "$VELTIC_DIR/Caddyfile.previous" || previous_caddy=1
+  install -m 0600 "$VELTIC_DIR/.env.previous" "$VELTIC_DIR/.env"
+  install -m 0644 "$VELTIC_DIR/docker-compose.yml.previous" "$VELTIC_DIR/docker-compose.yml"
+  install -m 0644 "$VELTIC_DIR/Caddyfile.previous" "$VELTIC_DIR/Caddyfile"
+  rm -f -- "$VELTIC_DIR/.env.previous" "$VELTIC_DIR/docker-compose.yml.previous" "$VELTIC_DIR/Caddyfile.previous" "$VELTIC_DIR/.update-backup"
+  restore "$source" --yes
+  compose up -d
+  ((previous_caddy == 0)) || compose restart caddy >/dev/null
+  printf 'Rolled back to %s. The state before rollback is in the pre-rollback backup above.\n' "$(env_value VELTIC_VERSION)"
+}
+
+# Move the installation to another domain, for example from its sslip.io name to your own.
+set_domain() {
+  local domain='' confirmed=0 old server_ip hostname addresses address internal=0 ready=0 attempt
+  while (($#)); do
+    case $1 in
+      --yes) confirmed=1; shift ;;
+      -*) die "Unknown set-domain option: $1" ;;
+      *) [[ -z "$domain" ]] || die 'Give one domain.'; domain=$1; shift ;;
+    esac
+  done
+  [[ ${#domain} -le 253 && "$domain" =~ ^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,63}$ ]] \
+    || die 'Usage: veltic set-domain veltic.example.com --yes (a lowercase DNS name without https://, port or path).'
+  old=$(env_value VELTIC_DOMAIN)
+  [[ "$domain" != "$old" ]] || die "This installation already uses $domain."
+  ((confirmed)) || die "Moving from $old to $domain signs everyone out, changes preview addresses and needs the phone app, paired Hosts and GitHub/Sentry webhooks pointed at the new address. Rerun with --yes."
+  [[ "$(env_value CADDY_GLOBAL_OPTIONS)" != local_certs ]] || internal=1
+  if ((internal == 0)); then
+    server_ip=$(curl -4fsS --connect-timeout 10 --max-time 20 https://api.ipify.org) || die 'Cannot determine this server public IPv4 address.'
+    for hostname in "$domain" "veltic-dns-$RANDOM.preview.$domain"; do
+      addresses=$(getent ahostsv4 "$hostname" | awk '{print $1}' | LC_ALL=C sort -u) || true
+      [[ -n "$addresses" ]] || die "DNS is not ready for $hostname. Set A $domain and wildcard A *.preview.$domain to $server_ip (DNS only), then retry. Nothing was changed."
+      while IFS= read -r address; do
+        [[ "$address" == "$server_ip" ]] || die "DNS $hostname points to $address, not this server ($server_ip). Nothing was changed."
+      done <<<"$addresses"
+    done
+    printf 'DNS verified: %s and *.preview.%s -> %s\n' "$domain" "$domain" "$server_ip"
+  fi
+  backup "$VELTIC_DIR/backups/pre-domain-$(date -u +%Y%m%dT%H%M%SZ)"
+  cp -- "$ENV_FILE" "$VELTIC_DIR/.env.before-domain"
+  awk -v domain="$domain" '/^VELTIC_DOMAIN_SOURCE=/ {next} /^VELTIC_DOMAIN=/ {$0="VELTIC_DOMAIN=" domain} {print}' \
+    "$VELTIC_DIR/.env.before-domain" >"$ENV_FILE.new"
+  install -m 0600 "$ENV_FILE.new" "$ENV_FILE"
+  rm -f -- "$ENV_FILE.new"
+  compose up -d >/dev/null
+  restart_services=()
+  for ((attempt=0; attempt<90; attempt++)); do
+    if compose exec -T veltic node -e 'fetch("http://127.0.0.1:8787/health/ready").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' >/dev/null 2>&1 </dev/null; then ready=1; break; fi
+    sleep 2
+  done
+  ((ready)) || die "Veltic did not become ready on $domain. The previous settings are in $VELTIC_DIR/.env.before-domain."
+  if ((internal == 0)); then
+    ready=0
+    for ((attempt=0; attempt<60; attempt++)); do
+      if curl -fsS --max-time 10 --resolve "$domain:443:127.0.0.1" "https://$domain/health/ready" >/dev/null 2>&1; then ready=1; break; fi
+      sleep 3
+    done
+    ((ready)) || die "No trusted HTTPS certificate for $domain yet; Veltic is not usable until there is one. Read: docker compose logs --tail=50 caddy"
+  fi
+  printf 'Veltic now runs at https://%s (previews at https://WORKSPACE.preview.%s).\n' "$domain" "$domain"
+  printf 'Everyone signs in again there. Reinstall the phone app from the new address, re-pair Veltic Hosts, and update GitHub App and Sentry webhook URLs.\n'
+}
+
+case ${1:-help} in
+  set-domain) shift; check_install; set_domain "$@" ;;
+  backup) shift; check_install; backup "$@" ;;
+  restore) shift; check_install; restore "$@" ;;
+  rollback) shift; check_install; rollback "$@" ;;
+  status) check_install; compose ps ;;
+  help|--help|-h)
+    printf 'Usage: veltic backup [directory] [--encrypt] [--passphrase-file file]\n       veltic restore /absolute/backup/directory --yes [--passphrase-file file]\n       veltic rollback --yes\n       veltic set-domain veltic.example.com --yes\n       veltic status\nSet VELTIC_DIR to use an installation outside /opt/veltic.\n'
+    ;;
+  *) die "Unknown command: $1" ;;
+esac

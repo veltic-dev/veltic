@@ -1,0 +1,146 @@
+.task-rubric h3 {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin: 0 0 8px;
+}
+.rubric-list {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 8px;
+}
+.rubric-list > li {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-block: 6px;
+  font-size: var(--text-sm);
+}
+.rubric-bullet {
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.rubric-text {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rubric-text-action {
+  border: 0;
+  padding: 4px 0;
+  background: transparent;
+  color: var(--secondary);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  flex-shrink: 0;
+  text-align: left;
+}
+.task-rubric > .rubric-text-action {
+  justify-self: start;
+}
+.rubric-text-action:hover,
+.rubric-text-action:focus-visible {
+  color: var(--text);
+  text-decoration: underline;
+}
+.rubric-edit-row {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+.rubric-edit-row input {
+  min-width: 0;
+  flex: 1;
+}
+.rubric-shas,
+.rubric-summary,
+.rubric-criterion {
+  overflow-wrap: anywhere;
+}
+.rubric-summary {
+  font-size: var(--text-sm);
+  margin-block: 12px;
+}
+.rubric-verdicts > li {
+  align-items: flex-start;
+  padding-block: 10px;
+}
+.rubric-verdict {
+  flex-shrink: 0;
+  color: var(--muted);
+  padding-top: 2px;
+}
+.rubric-verdict.met {
+  color: var(--green);
+}
+.rubric-verdict.not_met {
+  color: var(--red);
+}
+.rubric-criterion {
+  min-width: 0;
+  flex: 1;
+}
+.rubric-check .rubric-criterion > p {
+  margin: 0 0 5px;
+}
+.rubric-evidence {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.rubric-evidence-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--sunken);
+  padding: 4px 7px;
+  color: var(--secondary);
+  font: inherit;
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+  text-align: left;
+  cursor: pointer;
+}
+.rubric-evidence-chip:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+.rubric-evidence-chip svg {
+  flex-shrink: 0;
+}
+.rubric-screenshot {
+  margin: 12px 0;
+}
+.rubric-screenshot figcaption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--text-sm);
+}
+.rubric-screenshot img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+@media (max-width: 600px) {
+  .rubric-text-action,
+  .rubric-edit-row .icon-button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .rubric-evidence-chip {
+    min-height: 44px;
+  }
+}
+
+.task-rubric h3 {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--secondary);
+}

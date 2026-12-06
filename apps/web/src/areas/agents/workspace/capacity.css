@@ -1,0 +1,100 @@
+dialog#dialog.capacity-dialog {
+  width: min(680px, calc(100vw - 32px));
+}
+.capacity-dialog .capacity {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.capacity-dialog .capacity > * {
+  min-width: 0;
+}
+.capacity-lead {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.capacity-memory {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+}
+.capacity-memory > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+.capacity-memory dt {
+  color: var(--muted);
+}
+.capacity-memory dd {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.capacity-row {
+  align-items: flex-start;
+}
+.capacity-idle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 12px;
+  color: var(--muted);
+}
+/* One column as wide as the box: an auto track would grow to the unbroken agent name and push
+   the buttons out of the dialog. */
+.capacity-row > .capacity-actions {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  flex: 0 0 196px;
+  min-width: 0;
+  gap: 6px;
+  justify-items: stretch;
+}
+.capacity-actions .button {
+  height: auto;
+  min-height: 32px;
+  padding-block: 6px;
+  white-space: normal;
+  text-align: center;
+  line-height: 1.3;
+}
+/* A long agent name moves to its own line whole, truncated if still too long, never broken
+   mid-name. */
+.capacity-actions .capacity-start {
+  flex-wrap: wrap;
+  gap: 0 0.3em;
+}
+.capacity-start > span {
+  white-space: nowrap;
+}
+.capacity-start-name {
+  min-width: 0;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.capacity-ways {
+  display: grid;
+  gap: 8px;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+@media (max-width: 759px) {
+  .capacity-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .capacity-row > .capacity-actions {
+    flex-basis: auto;
+  }
+}
+/* On a phone the dialog is a bottom sheet the full width of the screen, like every other sheet. */
+@media (max-width: 760px) {
+  dialog#dialog.capacity-dialog {
+    width: 100vw;
+  }
+}

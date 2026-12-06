@@ -1,0 +1,10 @@
+.chat-next .getting-started {
+  margin-bottom: 12px;
+}
+.chat-next .getting-started li {
+  padding: 6px 8px;
+}
+.chat-next .getting-started li:not(:last-child)::after {
+  top: 30px;
+  left: 18px;
+}

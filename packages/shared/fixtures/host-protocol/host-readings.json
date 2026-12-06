@@ -1,0 +1,1 @@
+{ "type": "readings", "readings": { "at": "2026-10-13T09:30:00.000Z", "cpu": { "cores": 12, "usedPercent": 23.5, "velticPercent": 8.1 }, "memory": { "totalMb": 36864, "usedMb": 21504, "velticMb": 3120 }, "disk": { "totalGb": 994.7, "freeGb": 412.3, "velticGb": 18.4 }, "battery": { "percent": 82, "charging": true }, "thermal": "nominal" } }

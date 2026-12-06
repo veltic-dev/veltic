@@ -1,0 +1,36 @@
+{
+  "name": "veltic",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.29.3",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @veltic/api --filter @veltic/web dev",
+    "db:up": "node infra/dev-db.mjs up",
+    "db:down": "node infra/dev-db.mjs down",
+    "db:reset": "node infra/dev-db.mjs reset && pnpm -F @veltic/db migrate && pnpm -F @veltic/db seed",
+    "typecheck": "pnpm -r --filter=!e2e typecheck",
+    "lint": "oxlint apps packages",
+    "format": "prettier --write \"apps/**/*.{ts,tsx,css,json}\" \"packages/**/*.{ts,json}\"",
+    "test": "pnpm -r --filter=!e2e test",
+    "browser:mockups": "pnpm -F e2e browser:server",
+    "test:e2e": "pnpm -F e2e test",
+    "test:app": "pnpm -F e2e test:app",
+    "test:mockups": "pnpm -F e2e test:mockups",
+    "test:mockups:strict": "pnpm -F e2e test:mockups:strict",
+    "preview:mockups": "python3 -m http.server 4180 --bind 127.0.0.1 --directory .",
+    "preview:mockups:live": "node mockups-mvp/dev/server.mjs",
+    "eval:live": "pnpm -F @veltic/api exec node --import tsx ../../packages/agents/evals/live.ts",
+    "smoke:providers": "pnpm -F @veltic/api exec tsx --env-file-if-exists=../../.env.local src/provider-smoke-cli.ts"
+  },
+  "devDependencies": {
+    "oxlint": "catalog:",
+    "prettier": "catalog:",
+    "typescript": "catalog:"
+  },
+  "dependencies": {
+    "@opentelemetry/api": "1.9.0"
+  }
+}

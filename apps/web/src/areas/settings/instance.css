@@ -1,0 +1,91 @@
+.instance-settings h3 {
+  margin: 24px 0 12px;
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.instance-settings .hs-switch {
+  min-width: 44px;
+  min-height: 44px;
+}
+.instance-status {
+  display: grid;
+  margin: 0;
+  font-size: var(--text-sm);
+}
+.instance-status > div {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr);
+  gap: 16px;
+  padding-block: 10px;
+  border-bottom: 1px solid var(--border-soft);
+}
+.instance-status dt {
+  color: var(--muted);
+}
+.instance-status dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.instance-email,
+.instance-email fieldset {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.instance-runner {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+.instance-runner-facts {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+}
+.instance-runner-facts > div {
+  display: grid;
+  grid-template-columns: 90px minmax(0, 1fr);
+  gap: 8px;
+}
+.instance-runner-facts code {
+  font-size: var(--text-xs);
+}
+.instance-runner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.instance-email fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.instance-email .button {
+  justify-self: start;
+}
+.instance-email .secret-password .button {
+  justify-self: auto;
+}
+.instance-configuration {
+  margin-top: 24px;
+}
+.instance-configuration summary {
+  padding-block: 10px;
+  cursor: pointer;
+  font-size: var(--text-sm);
+}
+.instance-configuration .instance-status > div {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+@media (max-width: 760px) {
+  .instance-status > .instance-runner-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+  .instance-email .field input,
+  .instance-email .field select,
+  .instance-runner .button,
+  .instance-email .button {
+    min-height: 44px;
+  }
+}

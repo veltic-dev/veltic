@@ -1,0 +1,49 @@
+.automation-templates > .button {
+  margin-top: 16px;
+}
+.automation-picker {
+  margin-top: 20px;
+}
+.automation-starter {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+.automation-starter h3 {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.automation-starter dl {
+  margin: 0;
+  font-size: 12px;
+}
+.automation-starter dl > div {
+  display: flex;
+  gap: 12px;
+  margin: 6px 0;
+}
+.automation-starter dt {
+  width: 48px;
+  flex: 0 0 48px;
+  color: var(--muted);
+}
+.automation-starter dd {
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.automation-starter > .meta {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .automation-starter .button {
+    min-height: 44px;
+  }
+}
+
+.automation-variable {
+  font: 12px var(--mono);
+  background: var(--sunken);
+  padding: 2px 4px;
+  border-radius: 4px;
+}

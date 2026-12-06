@@ -1,0 +1,113 @@
+# Docker Compose Empty resource. Use Coolify's Traefik DNS challenge for the
+# *.preview.<domain> certificate; see SELF_HOST.md before deploying.
+services:
+  postgres:
+    image: postgres:18-alpine@sha256:123b17998ccaf47e53b502e8c6a1e79afd8f579c6f3eec83c563da026f957395
+    restart: unless-stopped
+    # If the host runs out of memory, the kernel kills workspace processes first
+    # (they run with oom_score_adj 1000), never Postgres or Veltic.
+    oom_score_adj: -900
+    environment:
+      POSTGRES_DB: veltic
+      POSTGRES_USER: veltic
+      POSTGRES_PASSWORD: ${SERVICE_PASSWORD_POSTGRES}
+    volumes:
+      - postgres-data:/var/lib/postgresql
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U veltic -d veltic]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+    networks: [backend]
+
+  veltic:
+    image: ghcr.io/${VELTIC_IMAGE_OWNER:-veltic-dev}/veltic:${VELTIC_VERSION:-v0.1.0}
+    restart: unless-stopped
+    oom_score_adj: -800
+    environment:
+      SERVICE_URL_VELTIC_8787: ${SERVICE_URL_VELTIC_8787}
+      VELTIC_DOMAIN: ${SERVICE_FQDN_VELTIC}
+      VELTIC_VERSION: ${VELTIC_VERSION:-v0.1.0}
+      DATABASE_URL: postgres://veltic:${SERVICE_PASSWORD_POSTGRES}@postgres:5432/veltic
+      SANDBOX_DRIVER: runner
+      RUNNER_CONTROL_ORIGIN: ${RUNNER_CONTROL_ORIGIN:-http://veltic:8787}
+      VELTIC_DEFAULT_RUNNING_PER_MEMBER: ${VELTIC_DEFAULT_RUNNING_PER_MEMBER:-3}
+      VELTIC_DEFAULT_RUNNING_PER_ORG: ${VELTIC_DEFAULT_RUNNING_PER_ORG:-10}
+      VELTIC_DEFAULT_STARTS_PER_MEMBER_HOUR: ${VELTIC_DEFAULT_STARTS_PER_MEMBER_HOUR:-30}
+      VELTIC_DEFAULT_STARTS_PER_ORG_HOUR: ${VELTIC_DEFAULT_STARTS_PER_ORG_HOUR:-100}
+      VELTIC_DEFAULT_WORKSPACES_PER_MEMBER: ${VELTIC_DEFAULT_WORKSPACES_PER_MEMBER:-20}
+      VELTIC_DEFAULT_MANAGED_IDLE_MINUTES: ${VELTIC_DEFAULT_MANAGED_IDLE_MINUTES:-120}
+      MODEL_MODE: live
+      VELTIC_HOSTS: "on"
+      VELTIC_GIT_ORIGIN: https://${SERVICE_FQDN_VELTIC}
+      INTEGRATION_BROKER_ORIGIN: https://${SERVICE_FQDN_VELTIC}
+      API_TRUSTED_PROXIES: ${API_TRUSTED_PROXIES:?Set API_TRUSTED_PROXIES to the Traefik network CIDR}
+      RUNNER_ENROLLMENT_FILE: /data/instance/runner/runner-enrollment
+    volumes:
+      - veltic-data:/data
+      - runner-enrollment:/data/instance/runner
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [default, backend, egress]
+    labels:
+      - traefik.enable=true
+      - 'traefik.http.routers.veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}.rule=HostRegexp(`^[a-z0-9-]+\.preview\.${SERVICE_FQDN_VELTIC}$$`)'
+      - traefik.http.routers.veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}.entrypoints=https
+      - traefik.http.routers.veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}.tls=true
+      - traefik.http.routers.veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}.tls.certresolver=letsencrypt
+      - traefik.http.routers.veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}.tls.domains[0].main=preview.${SERVICE_FQDN_VELTIC}
+      - traefik.http.routers.veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}.tls.domains[0].sans=*.preview.${SERVICE_FQDN_VELTIC}
+      - traefik.http.routers.veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}.service=veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}
+      - traefik.http.services.veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}.loadbalancer.server.port=8788
+      - 'traefik.http.routers.veltic-preview-http-${COOLIFY_RESOURCE_UUID:-selfhost}.rule=HostRegexp(`^[a-z0-9-]+\.preview\.${SERVICE_FQDN_VELTIC}$$`)'
+      - traefik.http.routers.veltic-preview-http-${COOLIFY_RESOURCE_UUID:-selfhost}.entrypoints=http
+      - traefik.http.routers.veltic-preview-http-${COOLIFY_RESOURCE_UUID:-selfhost}.service=veltic-preview-${COOLIFY_RESOURCE_UUID:-selfhost}
+      - traefik.http.routers.veltic-preview-http-${COOLIFY_RESOURCE_UUID:-selfhost}.middlewares=veltic-preview-https-${COOLIFY_RESOURCE_UUID:-selfhost}
+      - traefik.http.middlewares.veltic-preview-https-${COOLIFY_RESOURCE_UUID:-selfhost}.redirectscheme.scheme=https
+      - traefik.http.middlewares.veltic-preview-https-${COOLIFY_RESOURCE_UUID:-selfhost}.redirectscheme.permanent=true
+
+  runner:
+    image: ghcr.io/${VELTIC_IMAGE_OWNER:-veltic-dev}/veltic-runner:${VELTIC_VERSION:-v0.1.0}
+    restart: unless-stopped
+    oom_score_adj: -800
+    environment:
+      RUNNER_API_URL: http://veltic:8787
+      RUNNER_ENROLLMENT_FILE: /enrollment/runner-enrollment
+      RUNNER_STATE_FILE: /runner-data/state.json
+      RUNNER_NETWORK: ${COOLIFY_RESOURCE_UUID:?Coolify must supply its resource UUID}-egress
+      RUNNER_LEGACY_NETWORK: ${COOLIFY_RESOURCE_UUID}
+      RUNNER_RUNTIME: ${RUNNER_RUNTIME:-}
+      SANDBOX_MEMORY_MB: ${SANDBOX_MEMORY_MB:-2048}
+      SANDBOX_DISK_MB: ${SANDBOX_DISK_MB:-10240}
+      RUNNER_MAX_WORKSPACES: ${RUNNER_MAX_WORKSPACES:-10}
+      RUNNER_MEMORY_MB: ${RUNNER_MEMORY_MB:-}
+      SANDBOX_RESERVE_MB: ${SANDBOX_RESERVE_MB:-}
+      RUNNER_HEADROOM_MB: ${RUNNER_HEADROOM_MB:-}
+      SANDBOX_IMAGE: ghcr.io/${VELTIC_IMAGE_OWNER:-veltic-dev}/veltic-sandbox:${VELTIC_VERSION:-v0.1.0}
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - runner-enrollment:/enrollment:ro
+      - runner-data:/runner-data
+    depends_on:
+      veltic:
+        condition: service_healthy
+    # The runner reaches each workspace's egress sidecar by name on the egress network.
+    networks: [default, egress]
+
+# Coolify creates this private resource network before invoking Compose.
+networks:
+  default:
+    name: ${COOLIFY_RESOURCE_UUID:?Coolify must supply its resource UUID}
+    external: true
+  backend:
+    internal: true
+  egress:
+    name: ${COOLIFY_RESOURCE_UUID:?Coolify must supply its resource UUID}-egress
+
+volumes:
+  postgres-data:
+  veltic-data:
+  runner-data:
+  runner-enrollment:

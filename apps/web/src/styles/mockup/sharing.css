@@ -1,0 +1,272 @@
+.preview-reports,
+.handoff-patches {
+  margin-top: 18px;
+  border-top: 1px solid var(--border);
+  padding-top: 12px;
+}
+.preview-reports > summary,
+.handoff-patches > summary {
+  cursor: pointer;
+  font-size: 13px;
+}
+.preview-report {
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+.preview-report strong {
+  font-size: 13px;
+}
+.preview-report p {
+  margin: 7px 0;
+  overflow-wrap: anywhere;
+}
+.preview-report small {
+  color: var(--muted);
+}
+.feedback-screenshot {
+  display: block;
+  max-width: 100%;
+  max-height: 260px;
+  margin-top: 8px;
+  object-fit: contain;
+}
+.handoff-patch-file {
+  margin: 20px 0;
+  min-width: 0;
+}
+.handoff-patch-file > strong {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.handoff-patch-file .diff-lines {
+  max-height: 220px;
+  overflow: auto;
+}
+.handoff-patches .check-option {
+  margin-top: 10px;
+}
+.handoff-patches .check-option span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+body:has(#preview-root) p {
+  color: #555e58;
+}
+body:has(#preview-root) .note,
+body:has(#preview-root) footer,
+body:has(#preview-root) header small {
+  color: #58615b;
+  font-size: 11px;
+}
+.preview-feedback {
+  margin: 0 25px;
+  border-top: 1px solid #dce0dc;
+  border-bottom: 1px solid #dce0dc;
+  color: #425348;
+  font-size: 12px;
+}
+.preview-feedback > summary {
+  padding: 7px 0;
+  cursor: pointer;
+  text-align: right;
+}
+.preview-feedback form {
+  padding-bottom: 14px;
+  max-width: 520px;
+  margin-left: auto;
+}
+.preview-feedback button {
+  min-height: 34px;
+}
+.preview-feedback textarea,
+.sample-workflow textarea,
+.preview-feedback select,
+.sample-workflow select {
+  width: 100%;
+  border: 1px solid #bdc8bf;
+  border-radius: 6px;
+  padding: 9px;
+  background: #fff;
+  color: #222529;
+  font: inherit;
+}
+.preview-feedback textarea {
+  resize: vertical;
+}
+.preview-feedback label {
+  margin-top: 10px;
+}
+.preview-feedback details {
+  margin-top: 10px;
+}
+.preview-feedback details > summary {
+  cursor: pointer;
+}
+.preview-feedback input[type="file"] {
+  font-size: 12px;
+}
+#feedback-result {
+  margin: 10px 0 0;
+  color: #43594a;
+  font-size: 12px;
+}
+.feedback-target-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.feedback-target-row span {
+  flex: 1;
+}
+.feedback-target-row button {
+  margin: 0;
+  width: auto;
+}
+.selecting-element [data-preview-target] {
+  cursor: crosshair;
+  outline: 1px dashed #587b65;
+  outline-offset: 3px;
+}
+.selecting-element [data-preview-target]:hover {
+  outline: 2px solid #294436;
+}
+.sample-workflow {
+  width: min(510px, 100%);
+}
+.sample-workflow h1 {
+  font-size: 24px;
+}
+.sample-workflow textarea {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  resize: vertical;
+}
+.sample-actions {
+  display: flex;
+  gap: 8px;
+}
+.sample-actions button,
+.sample-filters button {
+  background: transparent;
+  color: #294436;
+  border-color: #bdc8bf;
+}
+.sample-actions button:hover,
+.sample-filters button:hover {
+  background: #edf2ee;
+}
+.sample-records {
+  margin-top: 20px;
+  border-top: 1px solid #dce0dc;
+}
+.sample-records h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 15px 0;
+}
+.sample-records h2 span {
+  font-weight: 400;
+  color: #58615b;
+}
+.sample-records ul,
+.sample-issues {
+  padding: 0;
+  list-style: none;
+  margin: 12px 0;
+}
+.sample-records li,
+.sample-issues li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid #dce0dc;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.sample-records li span,
+.sample-issues li span {
+  color: #58615b;
+}
+.sample-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.sample-filters label {
+  flex: 1 1 100px;
+  margin: 0;
+}
+.sample-filters label select {
+  display: block;
+  margin-top: 5px;
+}
+.sample-filters button {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+}
+#filter-count {
+  margin: 12px 0;
+}
+.preview-feedback textarea:focus-visible,
+.sample-workflow textarea:focus-visible,
+.preview-feedback select:focus-visible,
+.sample-workflow select:focus-visible,
+.preview-feedback summary:focus-visible {
+  outline: 2px solid #749d85;
+  outline-offset: 3px;
+}
+@media (max-width: 390px) {
+  .preview-feedback {
+    margin-inline: 16px;
+  }
+  .sample-actions {
+    flex-direction: column;
+    gap: 0;
+  }
+  .sample-workflow h1 {
+    font-size: 22px;
+  }
+}
+.secondary-signin {
+  background: transparent;
+  color: #294436;
+  border-color: #bdc8bf;
+}
+.secondary-signin:hover {
+  background: #edf2ee;
+}
+#csv-review h2 {
+  font-size: 15px;
+  margin: 18px 0 10px;
+}
+#csv-review p {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+.csv-table-wrap {
+  overflow-x: auto;
+}
+.csv-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+.csv-table-wrap th,
+.csv-table-wrap td {
+  padding: 7px;
+  border-bottom: 1px solid #dce0dc;
+  overflow-wrap: anywhere;
+}
+.csv-upload {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #425348;
+}
+.csv-upload summary {
+  cursor: pointer;
+}

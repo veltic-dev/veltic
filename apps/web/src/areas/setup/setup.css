@@ -1,0 +1,96 @@
+.setup-page {
+  align-content: center;
+  padding-block: 40px;
+}
+.setup-page .sign-in-card {
+  width: min(420px, 100%);
+}
+.setup-page h1:focus {
+  outline: none;
+}
+.setup-progress {
+  display: flex;
+  gap: 20px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.setup-progress [aria-current="step"] {
+  color: var(--text);
+  font-weight: 500;
+}
+.setup-page .setup-code {
+  min-height: 48px;
+  font-family: var(--mono);
+  font-size: var(--text-xl);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.setup-page .field select {
+  width: 100%;
+  min-height: 40px;
+}
+.setup-page .setup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+.setup-page .setup-actions .button {
+  flex: 1;
+}
+.setup-page .setup-skip {
+  display: block;
+  padding: 10px 0;
+  text-align: left;
+  line-height: 1.5;
+  color: var(--secondary);
+}
+.setup-page .setup-skip small {
+  display: block;
+  color: var(--muted);
+  font-size: var(--text-sm);
+}
+.setup-page .setup-connection {
+  display: grid;
+  gap: 10px;
+  padding: 16px 0;
+  border-block-start: 1px solid var(--border);
+}
+.setup-connection h2 {
+  margin: 0;
+  font-size: var(--text-md);
+  font-weight: 500;
+}
+.setup-page .setup-help {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-sm);
+  line-height: 1.6;
+}
+.setup-page .setup-connection .button {
+  justify-self: start;
+}
+.setup-page .setup-model-result {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--mint);
+}
+.setup-page .secret-password {
+  width: 100%;
+}
+@media (max-width: 760px) {
+  .sign-in.setup-page {
+    place-items: start center;
+    padding: 40px 24px 24px;
+  }
+  .setup-page .button,
+  .setup-page .field input,
+  .setup-page .field select {
+    min-height: 44px;
+  }
+}

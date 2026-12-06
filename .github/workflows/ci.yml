@@ -1,0 +1,174 @@
+name: CI
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  VITEST_MAX_WORKERS: 2
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0
+      - name: Install checksum-verified gitleaks
+        shell: bash
+        run: |
+          set -euo pipefail
+          SCANNER_DIR=$(mktemp -d)
+          cd "$SCANNER_DIR"
+          RELEASE=https://github.com/gitleaks/gitleaks/releases/download/v8.30.1
+          curl --fail --silent --show-error --location "$RELEASE/gitleaks_8.30.1_linux_x64.tar.gz" --output gitleaks_8.30.1_linux_x64.tar.gz
+          curl --fail --silent --show-error --location "$RELEASE/gitleaks_8.30.1_checksums.txt" --output checksums.txt
+          awk '$2 == "gitleaks_8.30.1_linux_x64.tar.gz"' checksums.txt > linux-checksum.txt
+          test -s linux-checksum.txt
+          sha256sum --check linux-checksum.txt
+          echo '551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  gitleaks_8.30.1_linux_x64.tar.gz' | sha256sum --check
+          tar -xzf gitleaks_8.30.1_linux_x64.tar.gz gitleaks
+          echo "$SCANNER_DIR" >> "$GITHUB_PATH"
+      - name: Scan all history and working files
+        run: |
+          gitleaks git --log-opts="--all" --redact
+          gitleaks dir --redact .
+
+  dco:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      # The pinned action uses GitHub's unpaginated compare API (250 commits).
+      - name: Require a fully checkable DCO range
+        if: github.event.pull_request.commits > 250
+        run: |
+          echo 'Split this pull request into at most 250 commits so every sign-off is checked.'
+          exit 1
+      - name: Check contribution sign-offs
+        uses: christophebedard/dco-check@ec8bfc43106afe98b323ace9133650df10497e12 # 0.5.1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm lint
+      - run: pnpm -r --filter=!veltic --filter=!e2e --filter=!@veltic/api test
+      - run: pnpm -F @veltic/web build
+
+  api:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: veltic
+          POSTGRES_PASSWORD: veltic
+          POSTGRES_DB: veltic
+        ports:
+          - 54329:5432
+        options: --health-cmd "pg_isready -U veltic" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm -F @veltic/api exec vitest run --shard=${{ matrix.shard }}/2
+
+  app:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    services:
+      postgres:
+        image: postgres:18-alpine
+        env:
+          POSTGRES_USER: veltic
+          POSTGRES_PASSWORD: veltic
+          POSTGRES_DB: veltic
+        ports:
+          - 54329:5432
+        options: --health-cmd "pg_isready -U veltic" --health-interval 2s --health-retries 30
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+      # Dependencies are installed even on a browser cache hit.
+      - run: pnpm -F e2e exec playwright install --with-deps chromium
+      - run: pnpm test:app --shard=${{ matrix.shard }}/4
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: app-test-results-${{ matrix.shard }}
+          path: e2e/test-results-app
+          retention-days: 7
+
+  publish:
+    needs: [secrets, check, api, app, host-rust]
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/images.yml
+
+  # Veltic Host is Rust; the job above stays Rust-free on purpose.
+  host-rust:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - uses: dtolnay/rust-toolchain@1.95
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/host
+      - name: Tauri Linux libraries
+        run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev libxdo-dev
+      - run: cargo fmt --all --check
+        working-directory: apps/host
+      - run: cargo clippy --all-targets -- -D warnings
+        working-directory: apps/host
+      - run: cargo test
+        working-directory: apps/host
+      - name: Stage hostd and check the tray app
+        working-directory: apps/host
+        run: |
+          TRIPLE=$(rustc -vV | sed -n 's/host: //p')
+          mkdir -p app/src-tauri/binaries
+          cp target/debug/veltic-hostd "app/src-tauri/binaries/veltic-hostd-$TRIPLE"
+          cp target/debug/veltic-host "app/src-tauri/binaries/veltic-host-$TRIPLE"
+          cargo check -p veltic-host-app

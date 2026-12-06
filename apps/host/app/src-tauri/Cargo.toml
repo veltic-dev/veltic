@@ -1,0 +1,26 @@
+[package]
+name = "veltic-host-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.90"
+description = "Veltic Host: the tray app for the owner's own device"
+
+[lib]
+name = "veltic_host_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "veltic-host-app"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "=2.12.3", features = ["tray-icon", "image-png"] }
+serde.workspace = true
+serde_json.workspace = true
+veltic-hostd.workspace = true
+veltic-host-protocol.workspace = true
+tokio.workspace = true

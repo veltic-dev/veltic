@@ -1,0 +1,22 @@
+{
+  "projects": [
+    { "id": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01", "name": "Lumen", "mark": "L", "color": "violet", "key": "LUM" },
+    { "id": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b02", "name": "Ferryman", "mark": "F", "color": "sage", "key": "FER" }
+  ],
+  "userId": "Tq3cY0x1sFJk2c8nV6rWm",
+  "accountId": "0f0e5c2b-7d0e-4c4e-b0a7-3c8f2b9e1d11",
+  "name": "Pawel Nowak",
+  "email": "pawel@example.com",
+  "accountName": "Larkspur",
+  "accountSlug": "larkspur",
+  "accountMark": { "color": "violet", "icon": "", "image": "" },
+  "role": "owner",
+  "guest": false,
+  "prefs": { "today": ["3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01"], "aiDefault": { "source": "veltic", "model": "Claude Sonnet 5.5" }, "theme": "dark" },
+  "prefsRevision": 4,
+  "people": [
+    { "id": "Tq3cY0x1sFJk2c8nV6rWm", "name": "Pawel Nowak", "email": "pawel@example.com", "initials": "PN" },
+    { "id": "Hh1f0Qx9", "name": "Sarah Chen", "email": "sarah@example.com", "initials": "SC" }
+  ],
+  "runtime": { "mode": "live", "codingTools": ["claude", "codex"], "model": "DeepSeek V4 Pro", "inputPrice": 0.55, "outputPrice": 2.19 }
+}

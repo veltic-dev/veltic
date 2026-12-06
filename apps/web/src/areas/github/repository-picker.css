@@ -1,0 +1,109 @@
+.github-picker-heading {
+  color: var(--text);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+.github-selection-summary {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  color: var(--secondary);
+  font-size: var(--text-xs);
+}
+.github-selection-summary button {
+  color: var(--text);
+  min-height: 36px;
+  padding: 0 6px;
+  border-radius: var(--radius-sm);
+}
+.github-selection-summary button:hover {
+  background: var(--hover);
+}
+.github-selection-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+.github-selection-chips li {
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  min-width: 0;
+  padding-left: 10px;
+  background: var(--hover);
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+}
+.github-selection-chips li > span {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.github-selection-chips button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--secondary);
+}
+.github-selection-chips button:hover {
+  color: var(--text);
+  background: var(--hover);
+}
+.github-picker .github-repository {
+  min-height: 60px;
+  padding: 10px 8px;
+}
+.github-picker .github-repository:hover,
+.github-picker .github-repository:focus-within {
+  background: var(--hover);
+}
+.github-picker .github-repository:has(input:checked) {
+  background: var(--selected);
+}
+.github-picker .github-repository:has(input:disabled) {
+  cursor: default;
+  color: var(--secondary);
+}
+.github-picker .github-repository input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--check);
+}
+.github-picker .github-repository input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.github-selection-limit {
+  margin: 10px 0 0;
+}
+.github-picker-access {
+  margin-top: 8px;
+}
+.github-picker-access a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 759px) {
+  .github-selection-summary,
+  .github-selection-summary button,
+  .github-picker-access a {
+    min-height: 44px;
+  }
+  .github-selection-chips button {
+    width: 44px;
+    height: 44px;
+  }
+}
+.github-picker .github-repositories {
+  max-height: 220px;
+}

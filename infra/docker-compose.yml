@@ -1,0 +1,19 @@
+# Local services. `pnpm db:up` does the same with plain `docker run` where Compose
+# isn't installed.
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_USER: veltic
+      POSTGRES_PASSWORD: veltic
+      POSTGRES_DB: veltic
+    ports:
+      - "127.0.0.1:54329:5432"
+    volumes:
+      - veltic-postgres:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U veltic"]
+      interval: 2s
+      retries: 30
+volumes:
+  veltic-postgres:

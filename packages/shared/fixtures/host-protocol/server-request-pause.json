@@ -1,0 +1,1 @@
+{ "type": "request", "id": "r-20", "expiresAt": "2026-10-13T09:33:00.000Z", "request": { "method": "host.pause", "params": {} } }

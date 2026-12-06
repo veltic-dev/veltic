@@ -1,0 +1,1 @@
+ALTER TABLE "preview_grants" ADD COLUMN "last_opened_at" timestamp with time zone;

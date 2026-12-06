@@ -1,0 +1,32 @@
+[
+  {
+    "id": "5b2e3d4c-6f7a-4b8c-9d0e-1f2a3b4c5d21",
+    "projectId": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01",
+    "key": "LUM-21",
+    "title": "Email sign-in",
+    "description": "Let customers sign in with a magic link.",
+    "status": "doing",
+    "priority": "normal",
+    "assigneeUserId": "Tq3cY0x1sFJk2c8nV6rWm",
+    "repos": ["lumen-web", "lumen-api"],
+    "blockedBy": [],
+    "extras": { "externalSource": "Linear" },
+    "revision": 5,
+    "updatedAt": "2026-10-25T12:00:00.000Z"
+  },
+  {
+    "id": "5b2e3d4c-6f7a-4b8c-9d0e-1f2a3b4c5d30",
+    "projectId": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01",
+    "key": "LUM-30",
+    "title": "Archive old dashboards",
+    "description": "",
+    "status": "icebox",
+    "priority": "high",
+    "assigneeUserId": null,
+    "repos": [],
+    "blockedBy": [],
+    "extras": {},
+    "revision": 1,
+    "updatedAt": "2026-10-25T12:00:00.000Z"
+  }
+]

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark light" />
+    <title>Veltic Host</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script>
+      /* Theme before first paint, like the mockups: a saved choice, else the system. */
+      (function () {
+        var pref = "system";
+        try {
+          pref = localStorage.getItem("veltic-host-theme") || "system";
+        } catch (e) {}
+        var light = pref === "light" || (pref === "system" && matchMedia("(prefers-color-scheme: light)").matches);
+        document.documentElement.dataset.theme = light ? "light" : "dark";
+        document.documentElement.dataset.themePref = pref;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app" class="hs-window">
+      <nav class="hs-nav" aria-label="Veltic Host">
+        <div class="hs-device-card">
+          <strong id="device-name">Veltic Host</strong>
+          <small id="device-detail">Starting</small>
+          <span id="status-pill" class="hs-pill">Starting</span>
+        </div>
+        <button type="button" class="hs-nav-item" data-view="overview" aria-current="page">Overview</button>
+        <button type="button" class="hs-nav-item" data-view="workspaces">Workspaces <span class="hs-count" id="ws-count"></span></button>
+        <button type="button" class="hs-nav-item" data-view="devices">Devices</button>
+        <button type="button" class="hs-nav-item" data-view="activity">Activity</button>
+        <button type="button" class="hs-nav-item" data-view="settings">Settings</button>
+        <div class="hs-nav-foot">
+          <label class="hs-theme">
+            Theme
+            <select id="theme-select" aria-label="Theme">
+              <option value="system">System</option>
+              <option value="dark">Dark</option>
+              <option value="light">Light</option>
+            </select>
+          </label>
+        </div>
+      </nav>
+      <main class="hs-main" id="main">
+        <header class="hs-main-head">
+          <div>
+            <h1 id="view-title">Overview</h1>
+            <p id="view-subtitle" class="hs-note"></p>
+          </div>
+          <button type="button" id="pause-toggle" class="button primary" hidden>Pause hosting</button>
+        </header>
+        <div id="toast" class="hs-toast" role="status" hidden></div>
+        <div id="content"></div>
+      </main>
+    </div>
+    <script src="app.js"></script>
+  </body>
+</html>

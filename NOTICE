@@ -1,0 +1,51 @@
+Veltic
+Copyright 2026 Pawel Lisowski
+
+Veltic's code is licensed under the Apache License, Version 2.0 (LICENSE).
+The following bundled third-party material retains its own license and notices.
+
+Geist fonts: Copyright 2024 The Geist Project Authors.
+https://github.com/vercel/geist-font
+SIL Open Font License 1.1; apps/web/public/fonts/Geist-OFL.txt.
+The same fonts and notice are also bundled in mockups-mvp/fonts/.
+
+JetBrains Mono fonts: Copyright 2020 The JetBrains Mono Project Authors.
+https://github.com/JetBrains/JetBrainsMono
+SIL Open Font License 1.1; apps/web/public/fonts/JetBrainsMono-OFL.txt.
+The same fonts and notice are also bundled in mockups-mvp/fonts/.
+
+Vendored skills are pinned in .agents/skills/vendor.lock.json:
+
+- better-interface, better-accessibility, better-layout, better-writing,
+  better-typography, better-colors, better-ui and interface-review:
+  https://github.com/jakubkrehel/skills
+  Commit d574cc8a576dc24256ad38268b8d03d86724a1b3.
+  MIT; Copyright (c) 2026 Jakub Krehel.
+  License copies: .agents/skills/<skill>/LICENSE.
+
+- review-animations: https://github.com/emilkowalski/skills
+  Commit e8a175de22ae1e49370fc144c1f3bb9aeedf988d.
+  MIT; Copyright (c) 2026 Emil Kowalski.
+  License: .agents/skills/review-animations/LICENSE.
+  Local addition: agents/openai.yaml, recorded in the lock file.
+
+- impeccable: https://github.com/pbakaus/impeccable
+  Commit d0c934c03b.
+  Apache-2.0; Copyright 2025-2026 Paul Bakaus.
+  License text: LICENSE. Upstream notices: third-party/impeccable-NOTICE.md.
+  Builds on Anthropic's frontend-design skill:
+  https://github.com/anthropics/skills/tree/main/skills/frontend-design
+  Apache-2.0; Copyright 2025 Anthropic, PBC.
+  Upstream also credits typography material from ehmo's typecraft-guide-skill:
+  https://github.com/ehmo/typecraft-guide-skill
+  MIT; license and copyright notice: third-party/typecraft-guide-LICENSE.
+
+axe-core 4.10.3: https://github.com/dequelabs/axe-core/tree/v4.10.3
+Mozilla Public License 2.0; Copyright (c) Deque Systems, Inc.
+Unmodified bundled browser asset and license:
+apps/api/src/domains/product/vendor/axe-core-4.10.3/axe.min.js.txt
+apps/api/src/domains/product/vendor/axe-core-4.10.3/LICENSE
+The adjacent README.md records its source archive and checksums.
+
+Nodemailer 10.3.1: https://github.com/nodemailer/nodemailer
+MIT No Attribution (MIT-0); Copyright (c) 2011-2023 Andris Reinman.

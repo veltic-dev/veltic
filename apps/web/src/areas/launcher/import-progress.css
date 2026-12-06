@@ -1,0 +1,96 @@
+.import-progress {
+  width: 100%;
+  max-width: 680px;
+  margin: 20px auto;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  overflow-wrap: anywhere;
+}
+.import-progress.setup-panel {
+  padding: 24px;
+}
+.import-progress .setup-head > div {
+  min-width: 0;
+}
+.import-progress .setup-head h2 {
+  font-size: 18px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.import-progress .setup-steps {
+  margin-bottom: 0;
+}
+.import-progress .setup-step-copy {
+  min-width: 0;
+}
+.import-progress .setup-step-copy > strong {
+  font-size: 13px;
+  font-weight: 500;
+}
+.import-progress .setup-step-copy > p {
+  font-size: 12px;
+  color: var(--secondary);
+  margin: 6px 0 10px;
+}
+.import-progress .chat-next-actions > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  font-size: 13px;
+  color: var(--secondary);
+  border: 1px solid var(--border-soft);
+  border-radius: 6px;
+}
+.import-progress .chat-next-actions > a:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+@media (max-width: 759px) {
+  .import-progress {
+    margin: 0 auto 16px;
+  }
+  .import-progress.setup-panel {
+    padding: 18px;
+  }
+  .import-progress .setup-head {
+    align-items: flex-start;
+  }
+}
+.repository-import {
+  min-width: 0;
+  margin-top: 20px;
+  padding-top: 20px;
+  border-top: 1px solid var(--border-soft);
+}
+.repository-import-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.repository-import-heading h3 {
+  font-size: var(--text-sm);
+  font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.repository-import-heading > span {
+  flex-shrink: 0;
+}
+.project-title:has(.repo-add-button) > .actions {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.repo-add-button {
+  flex-shrink: 0;
+  min-height: 36px;
+}
+@media (max-width: 759px) {
+  .repo-add-button {
+    min-height: 44px;
+  }
+}

@@ -1,0 +1,18 @@
+#!/bin/sh
+set -eu
+
+# The unmodified Meta launcher downloads beside itself. Keep that directory on the
+# private workspace volume and freeze updates after the initial verified download.
+muse_dir="${XDG_DATA_HOME:-$HOME/.local/share}/muse/launcher"
+mkdir -p "$muse_dir"
+if [ ! -f "$muse_dir/muse" ]; then
+  install -m 555 /opt/muse/muse-launcher.sh "$muse_dir/muse"
+fi
+if [ ! -f "$muse_dir/.muse-version" ]; then
+  if [ "${MUSE_NO_AUTO_UPDATE:-0}" = 1 ]; then
+    printf '%s\n' 'muse: binary is not installed; sign in to download it' >&2
+    exit 1
+  fi
+  MUSE_LAUNCHER_INSTALL=1 "$muse_dir/muse"
+fi
+MUSE_LAUNCHER_INSTALL=0 MUSE_NO_AUTO_UPDATE=1 exec "$muse_dir/muse" "$@"

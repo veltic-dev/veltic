@@ -1,0 +1,1 @@
+{"schema_version":1,"stream":{"id":"session-error","kind":"session"},"payload_type":"run.terminal.failed","payload":{"kind":"run_terminal","terminal":"failed","reason":"invalid run configuration: Required MCP server `veltic` failed during startup: the configured command is unavailable.","text":""}}

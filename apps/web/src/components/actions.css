@@ -1,0 +1,45 @@
+.copy-code,
+.status-line,
+.test-result {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.copy-code {
+  display: flex;
+  gap: 8px;
+  min-width: 0;
+}
+.copy-code code {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-family: var(--mono);
+  font-size: var(--text-sm);
+}
+.copy-code .button {
+  flex: none;
+}
+.test-result {
+  font-size: var(--text-sm);
+}
+.test-result.success {
+  color: var(--green);
+}
+.test-result.failure {
+  color: var(--amber);
+}
+.test-result svg {
+  flex: none;
+}
+.confirm-inline {
+  flex-basis: 100%;
+  padding: 12px 0;
+}
+.confirm-inline p {
+  margin: 0 0 8px;
+}
+.confirm-inline .actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

@@ -1,0 +1,99 @@
+{
+ "userId": "user_pawel",
+ "name": "Pawel",
+ "email": "pawel@example.com",
+ "accountId": "01a17544-878b-726e-94f2-02ff497f60dc",
+ "accountName": "Larkspur",
+ "accountSlug": "larkspur",
+ "accountMark": {
+  "color": "slate",
+  "icon": "",
+  "image": ""
+ },
+ "role": "owner",
+ "guest": false,
+ "prefs": {
+  "today": [
+   "01a17544-8793-7128-aada-1cde98468833",
+   "01a17544-8796-7f1e-9641-f0c083dd2fce"
+  ],
+  "aiConnections": {
+   "claude": {
+    "label": "Pawel\u2019s Claude Max",
+    "status": "connected",
+    "connectedAt": "2026-09-02T08:30:00.000Z"
+   }
+  }
+ },
+ "prefsRevision": 0,
+ "people": [
+  {
+   "id": "user_pawel",
+   "name": "Pawel",
+   "email": "pawel@example.com",
+   "initials": "P"
+  },
+  {
+   "id": "user_sarah",
+   "name": "Sarah",
+   "email": "sarah@example.com",
+   "initials": "S"
+  },
+  {
+   "id": "user_viewer",
+   "name": "Vera",
+   "email": "viewer@example.com",
+   "initials": "V"
+  },
+  {
+   "id": "user_guest",
+   "name": "Gabe",
+   "email": "guest@example.com",
+   "initials": "G"
+  }
+ ],
+ "projects": [
+  {
+   "id": "01a17544-8793-7128-aada-1cde98468833",
+   "name": "Lumen",
+   "mark": "L",
+   "color": "violet",
+   "key": "LUM"
+  },
+  {
+   "id": "01a17544-8796-7f1e-9641-f0c083dd2fce",
+   "name": "Ferryman",
+   "mark": "F",
+   "color": "sage",
+   "key": "FRY"
+  },
+  {
+   "id": "01a17544-8798-75cd-9ebd-78d26bbcec06",
+   "name": "Kava",
+   "mark": "K",
+   "color": "clay",
+   "key": "KAV"
+  },
+  {
+   "id": "01a17544-8799-7ae3-9654-fc02f552e677",
+   "name": "Aldera",
+   "mark": "A",
+   "color": "violet",
+   "key": "ACU"
+  },
+  {
+   "id": "01a17544-879a-7ec0-bc59-57f3735083e9",
+   "name": "BugNest",
+   "mark": "B",
+   "color": "sage",
+   "key": "BUG"
+  }
+ ],
+ "runtime": {
+  "mode": "mock",
+  "codingTools": [],
+  "model": "DeepSeek V4.1 Flash",
+  "inputPrice": 0.3,
+  "outputPrice": 1.2
+ }
+}

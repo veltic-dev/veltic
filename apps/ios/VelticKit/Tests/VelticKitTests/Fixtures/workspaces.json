@@ -1,0 +1,59 @@
+[
+  {
+    "id": "8a1d2c3b-4e5f-4a6b-8c7d-9e0f1a2b3c02",
+    "projectId": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01",
+    "taskId": "5b2e3d4c-6f7a-4b8c-9d0e-1f2a3b4c5d21",
+    "slug": "email-signin",
+    "name": "Email sign-in",
+    "status": "running",
+    "model": "GPT-6 Astra",
+    "body": {
+      "repos": ["lumen-web", "lumen-api"],
+      "branch": "pawel/email-signin",
+      "collaborators": [],
+      "progress": "Connecting the sign-in form to the API",
+      "usage": { "model": 1.84, "compute": 0.42, "limit": 10 },
+      "terminals": [{ "id": "web", "name": "Web", "repo": "lumen-web", "command": "pnpm dev", "status": "running", "lines": ["ready"], "port": 3000, "service": "web" }],
+      "engine": "live",
+      "live": {
+        "turn": "pending",
+        "steps": 9,
+        "planFor": 1,
+        "plan": [
+          { "id": "fields", "text": "Add the email field and validation", "status": "done" },
+          { "id": "api", "text": "Connect the form to the sign-in API", "status": "in_progress" },
+          { "text": "Send the magic link email", "status": "pending" }
+        ],
+        "draft": "Connecting the form now"
+      },
+      "changeCount": 2,
+      "computeTarget": { "kind": "managed", "id": "managed" }
+    },
+    "revision": 14,
+    "updatedAt": "2026-10-25T14:08:31.204+00:00"
+  },
+  {
+    "id": "8a1d2c3b-4e5f-4a6b-8c7d-9e0f1a2b3c05",
+    "projectId": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b03",
+    "taskId": null,
+    "slug": "reading-mode",
+    "name": "Reading mode",
+    "status": "paused",
+    "model": "Gemini 3.1 Pro",
+    "body": { "progress": "Paused at its spending limit", "pauseReason": "limit", "usage": { "model": 4.62, "compute": 0.38, "limit": 5 }, "repos": [], "terminals": [] },
+    "revision": 21,
+    "updatedAt": "2026-10-25T13:20:00.000Z"
+  },
+  {
+    "id": "8a1d2c3b-4e5f-4a6b-8c7d-9e0f1a2b3c09",
+    "projectId": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b03",
+    "taskId": null,
+    "slug": "future",
+    "name": "Future state",
+    "status": "hibernating",
+    "model": "GPT-6 Astra",
+    "body": {},
+    "revision": 1,
+    "updatedAt": "2026-10-25T13:20:00Z"
+  }
+]

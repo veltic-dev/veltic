@@ -1,0 +1,21 @@
+{
+  "name": "@veltic/host",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Veltic Host: the Rust daemon, CLI and Tauri tray app that run workspaces on the owner's own device. Root typecheck, lint and test stay Rust-free; use the :rust scripts.",
+  "scripts": {
+    "dev": "cargo run --manifest-path Cargo.toml -p veltic-host-cli -- run",
+    "build:rust": "cargo build --manifest-path Cargo.toml",
+    "check:rust": "cargo fmt --manifest-path Cargo.toml --all --check && cargo clippy --manifest-path Cargo.toml --all-targets -- -D warnings",
+    "test:rust": "cargo test --manifest-path Cargo.toml",
+    "cli": "cargo run --manifest-path Cargo.toml -p veltic-host-cli --",
+    "tauri": "cd app && tauri",
+    "tauri:dev": "cd app && tauri dev",
+    "tauri:build": "cd app && tauri build --bundles app",
+    "tauri:dmg": "cd app && tauri build --bundles dmg"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "catalog:"
+  }
+}

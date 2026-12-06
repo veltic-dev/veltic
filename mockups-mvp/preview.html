@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen · App preview</title>
+    <link rel="icon" href="favicon.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #fafaf9;
+        color: #222529;
+        font:
+          14px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          sans-serif;
+        min-height: 100dvh;
+        display: flex;
+        flex-direction: column;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 18px 27px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      header small {
+        font-size: 10px;
+        font-weight: 400;
+        color: #727775;
+      }
+      .mark {
+        display: inline-grid;
+        place-items: center;
+        background: #263c34;
+        color: #fff;
+        width: 23px;
+        height: 23px;
+        border-radius: 6px;
+        margin-right: 7px;
+        font-family: Georgia, serif;
+      }
+      main {
+        flex: 1;
+        display: grid;
+        place-items: center;
+        padding: 20px 25px 30px;
+      }
+      .login {
+        width: min(310px, 100%);
+      }
+      h1 {
+        font-size: 25px;
+        letter-spacing: -0.7px;
+        font-weight: 580;
+        margin: 0 0 5px;
+      }
+      p {
+        color: #767b78;
+        font-size: 13px;
+        margin: 0 0 25px;
+      }
+      label {
+        font-size: 12px;
+        font-weight: 500;
+        display: block;
+        margin: 18px 0 7px;
+      }
+      input,
+      button {
+        font: inherit;
+        width: 100%;
+        border-radius: 6px;
+        min-height: 39px;
+        padding: 9px 12px;
+      }
+      input {
+        border: 1px solid #dce0dc;
+        background: #fff;
+        color: #222529;
+      }
+      button {
+        border: 1px solid #294436;
+        background: #294436;
+        color: #fff;
+        margin-top: 12px;
+        font-size: 12px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #355342;
+      }
+      button:focus-visible,
+      input:focus-visible,
+      a:focus-visible {
+        outline: 2px solid #749d85;
+        outline-offset: 3px;
+      }
+      .note {
+        font-size: 10px;
+        line-height: 1.6;
+        margin: 15px 0 0;
+        color: #90948f;
+        text-align: center;
+      }
+      footer {
+        padding: 10px;
+        text-align: center;
+        color: #919790;
+        font-size: 10px;
+      }
+      #message {
+        color: #8a4c33;
+        margin: 12px 0 0;
+        font-size: 12px;
+      }
+      .check {
+        display: inline-grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border: 1px solid #b8cbbd;
+        border-radius: 50%;
+        margin-bottom: 15px;
+        color: #42674e;
+      }
+      .denied {
+        text-align: center;
+        max-width: 320px;
+      }
+      .denied h1 {
+        font-size: 21px;
+      }
+      @media (max-height: 420px) {
+        header {
+          padding: 10px 20px;
+        }
+        main {
+          padding: 5px 25px 15px;
+        }
+        h1 {
+          font-size: 22px;
+        }
+        p {
+          margin-bottom: 10px;
+        }
+        .note {
+          margin-top: 10px;
+        }
+        footer {
+          display: none;
+        }
+      }
+      .mark.emoji {
+        background: transparent;
+        font-family: inherit;
+        font-size: 17px;
+      }
+      .mockup-mode main {
+        display: flex;
+        padding: 0;
+      }
+      .mockup-frame {
+        flex: 1;
+        width: 100%;
+        min-height: 70vh;
+        border: 0;
+        border-top: 1px solid #ebe8e2;
+        background: #fff;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto;
+        }
+      }
+    </style>
+    <link rel="stylesheet" href="sharing.css" />
+    <script src="data.js"></script>
+    <script src="preview.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <span><span class="mark">L</span><span id="preview-brand">Lumen</span></span><small id="preview-version">App preview</small>
+    </header>
+    <details id="preview-feedback" class="preview-feedback" hidden>
+      <summary>Feedback</summary>
+      <form id="feedback-form">
+        <div class="feedback-target-row"><span id="feedback-target">Whole screen</span><button id="select-element" type="button" aria-pressed="false">Select element</button></div>
+        <label for="feedback-body">What should change?</label><textarea id="feedback-body" rows="3" maxlength="800" required placeholder="Describe what you expected to happen."></textarea>
+        <details><summary>Attach a screenshot</summary><label for="feedback-screenshot">Screenshot (up to 500 KB)</label><input id="feedback-screenshot" type="file" accept="image/png,image/jpeg,image/webp"></details>
+        <label id="feedback-destination" for="feedback-send-to">Send feedback to<select id="feedback-send-to"><option value="agent">My agent</option><option value="report">Save for review</option></select></label>
+        <button type="submit">Send feedback</button><p id="feedback-result" role="status" aria-live="polite"></p>
+      </form>
+    </details>
+    <main id="preview-root"></main>
+    <footer>Sample app · Veltic interactive demo</footer>
+  </body>
+</html>

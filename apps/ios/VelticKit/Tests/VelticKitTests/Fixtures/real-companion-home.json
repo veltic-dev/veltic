@@ -1,0 +1,225 @@
+{
+ "needsYou": [
+  {
+   "kind": "question",
+   "project": {
+    "id": "01a17544-8793-7128-aada-1cde98468833",
+    "name": "Lumen",
+    "mark": "L",
+    "color": "violet",
+    "key": "LUM"
+   },
+   "agent": {
+    "id": "01a17544-87b8-7e91-9b54-66a4f8b827ea",
+    "name": "Email sign-in",
+    "status": "waiting",
+    "revision": 5
+   },
+   "task": null,
+   "text": "Should this ship behind a feature flag?",
+   "options": [
+    "Behind a flag",
+    "On for everyone"
+   ],
+   "seq": 30,
+   "workspaceRevision": 5,
+   "reviewId": null,
+   "requiresSecureInput": false
+  },
+  {
+   "kind": "question",
+   "project": {
+    "id": "01a17544-8793-7128-aada-1cde98468833",
+    "name": "Lumen",
+    "mark": "L",
+    "color": "violet",
+    "key": "LUM"
+   },
+   "agent": {
+    "id": "78873e6a-dc31-4d3a-882a-5d6dccb8d609",
+    "name": "Add a loading state to the sign-in button",
+    "status": "waiting",
+    "revision": 0
+   },
+   "task": null,
+   "text": "How should people sign in?",
+   "options": [
+    "Email link",
+    "Email and password"
+   ],
+   "seq": 4,
+   "workspaceRevision": 0,
+   "reviewId": null,
+   "requiresSecureInput": false
+  },
+  {
+   "kind": "question",
+   "project": {
+    "id": "01a17544-8793-7128-aada-1cde98468833",
+    "name": "Lumen",
+    "mark": "L",
+    "color": "violet",
+    "key": "LUM"
+   },
+   "agent": {
+    "id": "cacecad9-289a-483f-a607-17a35adfb94f",
+    "name": "Add a loading state to the sign-in button",
+    "status": "waiting",
+    "revision": 0
+   },
+   "task": null,
+   "text": "How should people sign in?",
+   "options": [
+    "Email link",
+    "Email and password"
+   ],
+   "seq": 4,
+   "workspaceRevision": 0,
+   "reviewId": null,
+   "requiresSecureInput": false
+  },
+  {
+   "kind": "review",
+   "project": {
+    "id": "01a17544-8793-7128-aada-1cde98468833",
+    "name": "Lumen",
+    "mark": "L",
+    "color": "violet",
+    "key": "LUM"
+   },
+   "agent": null,
+   "task": {
+    "id": "01a17544-87b1-7866-9350-d2c8eab089f2",
+    "key": "LUM-19",
+    "title": "Remember dashboard filters"
+   },
+   "text": "Sarah shared Remember dashboard filters for review.",
+   "options": [],
+   "seq": null,
+   "workspaceRevision": null,
+   "reviewId": "01a17544-87b6-7a44-ad73-7eff904ec22f",
+   "requiresSecureInput": false
+  }
+ ],
+ "workingNow": [
+  {
+   "id": "01a17544-87bf-71ea-b668-4e3c04f317d0",
+   "name": "Auth API",
+   "status": "running",
+   "revision": 0,
+   "project": {
+    "id": "01a17544-8793-7128-aada-1cde98468833",
+    "name": "Lumen",
+    "mark": "L",
+    "color": "violet",
+    "key": "LUM"
+   },
+   "currentPlanStep": "Testing token expiry and replay protection",
+   "spend": 4.43,
+   "limit": 5
+  },
+  {
+   "id": "01a17544-87c0-7c72-b356-2e7cd78e01e5",
+   "name": "CSV validation",
+   "status": "running",
+   "revision": 1,
+   "project": {
+    "id": "01a17544-8796-7f1e-9641-f0c083dd2fce",
+    "name": "Ferryman",
+    "mark": "F",
+    "color": "sage",
+    "key": "FRY"
+   },
+   "currentPlanStep": "Continuing after your answer",
+   "spend": 0.12,
+   "limit": 10
+  },
+  {
+   "id": "01a17544-87c3-76e3-acc5-820109cfa039",
+   "name": "Review navigation",
+   "status": "running",
+   "revision": 6,
+   "project": {
+    "id": "01a17544-8799-7ae3-9654-fc02f552e677",
+    "name": "Aldera",
+    "mark": "A",
+    "color": "violet",
+    "key": "ACU"
+   },
+   "currentPlanStep": "Refine the review navigation",
+   "spend": 0.25,
+   "limit": 10
+  },
+  {
+   "id": "01a17544-87c4-7a51-b7d0-bc61d51e5f1f",
+   "name": "Replay timeline",
+   "status": "running",
+   "revision": 0,
+   "project": {
+    "id": "01a17544-879a-7ec0-bc59-57f3735083e9",
+    "name": "BugNest",
+    "mark": "B",
+    "color": "sage",
+    "key": "BUG"
+   },
+   "currentPlanStep": "Improve the replay timeline",
+   "spend": 0.25,
+   "limit": 10
+  },
+  {
+   "id": "01a17544-87c5-7dbd-bfd6-32dbee1e0c68",
+   "name": "Native reader",
+   "status": "running",
+   "revision": 0,
+   "project": {
+    "id": "01a17544-8798-75cd-9ebd-78d26bbcec06",
+    "name": "Kava",
+    "mark": "K",
+    "color": "clay",
+    "key": "KAV"
+   },
+   "currentPlanStep": "Refining the reading flow for iOS and Android",
+   "spend": 1.4000000000000001,
+   "limit": 10
+  }
+ ],
+ "brief": {
+  "newCount": 0,
+  "stillOpenCount": 0,
+  "items": []
+ },
+ "today": [
+  {
+   "project": {
+    "id": "01a17544-8793-7128-aada-1cde98468833",
+    "name": "Lumen",
+    "mark": "L",
+    "color": "violet",
+    "key": "LUM"
+   },
+   "facts": {
+    "needsYou": 4,
+    "working": 1,
+    "waiting": 3,
+    "appsRunning": 3,
+    "openTasks": 5
+   }
+  },
+  {
+   "project": {
+    "id": "01a17544-8796-7f1e-9641-f0c083dd2fce",
+    "name": "Ferryman",
+    "mark": "F",
+    "color": "sage",
+    "key": "FRY"
+   },
+   "facts": {
+    "needsYou": 0,
+    "working": 1,
+    "waiting": 0,
+    "appsRunning": 0,
+    "openTasks": 1
+   }
+  }
+ ]
+}

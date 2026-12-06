@@ -1,0 +1,36 @@
+.rv-disclosure { margin: 16px 0; min-width: 0; }
+.rv-disclosure > summary { cursor: pointer; color: var(--secondary); font-size: 12px; padding-block: 7px; }
+.rv-disclosure[open] > summary { margin-bottom: 10px; color: var(--text); }
+.rv-disclosure .field:last-child { margin-bottom: 8px; }
+.rv-comment { padding-block: 10px; border-top: 1px solid var(--border-soft); overflow-wrap: anywhere; }
+.rv-comment p { white-space: pre-wrap; margin-block: 4px; }
+.rv-comment .check-option { border: 0; padding-inline: 0; }
+.rv-attachment { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; overflow-wrap: anywhere; color: var(--accent); }
+.rv-task-image { display: block; max-width: 100%; max-height: 320px; object-fit: contain; }
+.rv-check { padding-block: 8px; border-bottom: 1px solid var(--border-soft); }
+.rv-check summary { cursor: pointer; font-size: 12px; color: var(--secondary); }
+.rv-check pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rv-feedback { margin-top: 16px; }
+.rv-feedback > p { font-size: 12px; }
+.rv-demo > summary { color: var(--muted); }
+.rv-merge-results { padding-block: 6px; color: var(--secondary); }
+.rv-merge-results p { overflow-wrap: anywhere; }
+.rv-conflict { border-top: 1px solid var(--border); padding-block: 12px; }
+.rv-conflict h3 { font-size: 13px; overflow-wrap: anywhere; }
+.rv-conflict textarea { font-size: 12px; min-height: 180px; }
+.rv-invitations { margin-bottom: 20px; }
+.rv-invitations .notice, .rv-workspace-notice { flex-wrap: wrap; align-items: center; }
+.rv-invitations .notice > span, .rv-workspace-notice > span { flex: 1 1 150px; }
+.rv-workspace-notice { margin: 12px 0 20px; }
+.rv-text-button { border: 0; padding: 0; color: var(--text); background: transparent; font-size: inherit; text-align: left; cursor: pointer; text-decoration: underline; }
+.shared-change .shared-change-head > div { min-width: 0; }
+.shared-change .shared-change-head .meta, .shared-change > .meta { overflow-wrap: anywhere; }
+.shared-change .shared-change-head > .state { flex-shrink: 0; }
+.rv-disclosure input[type=file] { width: 100%; min-width: 0; }
+@media (max-width: 600px) {
+  .shared-change-head { flex-wrap: wrap; }
+  .rv-invitations .notice > span { flex-basis: 100%; }
+  .rv-disclosure .button { min-height: 38px; white-space: normal; }
+}
+.dialog-body > .shared-change:first-child { margin-top: 0; padding-top: 0; border-top: 0; }
+.rv-task-heading { margin: 26px 0 14px; padding-top: 18px; border-top: 1px solid var(--border); font-size: var(--text-md); color: var(--secondary); font-weight: var(--weight-strong); }

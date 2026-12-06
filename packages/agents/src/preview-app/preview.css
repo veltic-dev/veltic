@@ -1,0 +1,397 @@
+/* The sample app inside previews (mockups-mvp/preview.html styles and the preview part of
+   sharing.css). A light app, so the user's product is distinct from Veltic's chrome. */
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #fafaf9;
+  color: #222529;
+  font:
+    14px/1.5 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 27px;
+  font-size: 13px;
+  font-weight: 600;
+}
+header small {
+  font-size: 10px;
+  font-weight: 400;
+  color: #727775;
+}
+.mark {
+  display: inline-grid;
+  place-items: center;
+  background: #263c34;
+  color: #fff;
+  width: 23px;
+  height: 23px;
+  border-radius: 6px;
+  margin-right: 7px;
+  font-family: Georgia, serif;
+}
+main {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  padding: 20px 25px 30px;
+}
+.login {
+  width: min(310px, 100%);
+}
+h1 {
+  font-size: 25px;
+  letter-spacing: -0.7px;
+  font-weight: 580;
+  margin: 0 0 5px;
+}
+p {
+  color: #767b78;
+  font-size: 13px;
+  margin: 0 0 25px;
+}
+label {
+  font-size: 12px;
+  font-weight: 500;
+  display: block;
+  margin: 18px 0 7px;
+}
+input,
+button {
+  font: inherit;
+  width: 100%;
+  border-radius: 6px;
+  min-height: 39px;
+  padding: 9px 12px;
+}
+input {
+  border: 1px solid #dce0dc;
+  background: #fff;
+  color: #222529;
+}
+button {
+  border: 1px solid #294436;
+  background: #294436;
+  color: #fff;
+  margin-top: 12px;
+  font-size: 12px;
+  cursor: pointer;
+}
+button:hover {
+  background: #355342;
+}
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid #749d85;
+  outline-offset: 3px;
+}
+.note {
+  font-size: 10px;
+  line-height: 1.6;
+  margin: 15px 0 0;
+  color: #90948f;
+  text-align: center;
+}
+footer {
+  padding: 10px;
+  text-align: center;
+  color: #919790;
+  font-size: 10px;
+}
+#message {
+  color: #8a4c33;
+  margin: 12px 0 0;
+  font-size: 12px;
+}
+.check {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #b8cbbd;
+  border-radius: 50%;
+  margin-bottom: 15px;
+  color: #42674e;
+}
+.denied {
+  text-align: center;
+  max-width: 320px;
+}
+.denied h1 {
+  font-size: 21px;
+}
+@media (max-height: 420px) {
+  header {
+    padding: 10px 20px;
+  }
+  main {
+    padding: 5px 25px 15px;
+  }
+  h1 {
+    font-size: 22px;
+  }
+  p {
+    margin-bottom: 10px;
+  }
+  .note {
+    margin-top: 10px;
+  }
+  footer {
+    display: none;
+  }
+}
+.mark.emoji {
+  background: transparent;
+  font-family: inherit;
+  font-size: 17px;
+}
+.mockup-mode main {
+  display: flex;
+  padding: 0;
+}
+.mockup-frame {
+  flex: 1;
+  width: 100%;
+  min-height: 70vh;
+  border: 0;
+  border-top: 1px solid #ebe8e2;
+  background: #fff;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}
+
+body:has(#preview-root) p {
+  color: #555e58;
+}
+body:has(#preview-root) .note,
+body:has(#preview-root) footer,
+body:has(#preview-root) header small {
+  color: #58615b;
+  font-size: 11px;
+}
+.preview-feedback {
+  margin: 0 25px;
+  border-top: 1px solid #dce0dc;
+  border-bottom: 1px solid #dce0dc;
+  color: #425348;
+  font-size: 12px;
+}
+.preview-feedback > summary {
+  padding: 7px 0;
+  cursor: pointer;
+  text-align: right;
+}
+.preview-feedback form {
+  padding-bottom: 14px;
+  max-width: 520px;
+  margin-left: auto;
+}
+.preview-feedback button {
+  min-height: 34px;
+}
+.preview-feedback textarea,
+.sample-workflow textarea,
+.preview-feedback select,
+.sample-workflow select {
+  width: 100%;
+  border: 1px solid #bdc8bf;
+  border-radius: 6px;
+  padding: 9px;
+  background: #fff;
+  color: #222529;
+  font: inherit;
+}
+.preview-feedback textarea {
+  resize: vertical;
+}
+.preview-feedback label {
+  margin-top: 10px;
+}
+.preview-feedback details {
+  margin-top: 10px;
+}
+.preview-feedback details > summary {
+  cursor: pointer;
+}
+.preview-feedback input[type="file"] {
+  font-size: 12px;
+}
+#feedback-result {
+  margin: 10px 0 0;
+  color: #43594a;
+  font-size: 12px;
+}
+.feedback-target-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.feedback-target-row span {
+  flex: 1;
+}
+.feedback-target-row button {
+  margin: 0;
+  width: auto;
+}
+.selecting-element [data-preview-target] {
+  cursor: crosshair;
+  outline: 1px dashed #587b65;
+  outline-offset: 3px;
+}
+.selecting-element [data-preview-target]:hover {
+  outline: 2px solid #294436;
+}
+.sample-workflow {
+  width: min(510px, 100%);
+}
+.sample-workflow h1 {
+  font-size: 24px;
+}
+.sample-workflow textarea {
+  font-family: ui-monospace, monospace;
+  font-size: 12px;
+  resize: vertical;
+}
+.sample-actions {
+  display: flex;
+  gap: 8px;
+}
+.sample-actions button,
+.sample-filters button {
+  background: transparent;
+  color: #294436;
+  border-color: #bdc8bf;
+}
+.sample-actions button:hover,
+.sample-filters button:hover {
+  background: #edf2ee;
+}
+.sample-records {
+  margin-top: 20px;
+  border-top: 1px solid #dce0dc;
+}
+.sample-records h2 {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 15px 0;
+}
+.sample-records h2 span {
+  font-weight: 400;
+  color: #58615b;
+}
+.sample-records ul,
+.sample-issues {
+  padding: 0;
+  list-style: none;
+  margin: 12px 0;
+}
+.sample-records li,
+.sample-issues li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid #dce0dc;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.sample-records li span,
+.sample-issues li span {
+  color: #58615b;
+}
+.sample-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: end;
+}
+.sample-filters label {
+  flex: 1 1 100px;
+  margin: 0;
+}
+.sample-filters label select {
+  display: block;
+  margin-top: 5px;
+}
+.sample-filters button {
+  flex: 0 0 auto;
+  width: auto;
+  margin: 0;
+}
+#filter-count {
+  margin: 12px 0;
+}
+.preview-feedback textarea:focus-visible,
+.sample-workflow textarea:focus-visible,
+.preview-feedback select:focus-visible,
+.sample-workflow select:focus-visible,
+.preview-feedback summary:focus-visible {
+  outline: 2px solid #749d85;
+  outline-offset: 3px;
+}
+@media (max-width: 390px) {
+  .preview-feedback {
+    margin-inline: 16px;
+  }
+  .sample-actions {
+    flex-direction: column;
+    gap: 0;
+  }
+  .sample-workflow h1 {
+    font-size: 22px;
+  }
+}
+.secondary-signin {
+  background: transparent;
+  color: #294436;
+  border-color: #bdc8bf;
+}
+.secondary-signin:hover {
+  background: #edf2ee;
+}
+#csv-review h2 {
+  font-size: 15px;
+  margin: 18px 0 10px;
+}
+#csv-review p {
+  margin: 10px 0 0;
+  font-size: 12px;
+}
+.csv-table-wrap {
+  overflow-x: auto;
+}
+.csv-table-wrap table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 12px;
+}
+.csv-table-wrap th,
+.csv-table-wrap td {
+  padding: 7px;
+  border-bottom: 1px solid #dce0dc;
+  overflow-wrap: anywhere;
+}
+.csv-upload {
+  margin-top: 14px;
+  font-size: 12px;
+  color: #425348;
+}
+.csv-upload summary {
+  cursor: pointer;
+}

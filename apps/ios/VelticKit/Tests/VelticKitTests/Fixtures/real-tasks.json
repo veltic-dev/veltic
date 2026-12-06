@@ -1,0 +1,21 @@
+[
+ {
+  "id": "01a17544-87b5-702e-bdf5-42477a534a3a",
+  "projectId": "01a17544-8799-7ae3-9654-fc02f552e677",
+  "key": "ACU-1",
+  "title": "Refine the review navigation",
+  "description": "Example project work for the Veltic mockup.",
+  "status": "doing",
+  "priority": "normal",
+  "assigneeUserId": "user_pawel",
+  "repos": [
+   "aldera",
+   "aldera-web",
+   "aldera-demo"
+  ],
+  "blockedBy": [],
+  "extras": {},
+  "revision": 0,
+  "updatedAt": "2026-10-25T22:53:07.797Z"
+ }
+]

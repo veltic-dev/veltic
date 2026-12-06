@@ -1,0 +1,27 @@
+/* The mockups' design system, imported in the same order as mockups-mvp/index.html, so the app
+   looks exactly like the accepted design. Each area may refactor its own sheet; app.css
+   holds app-only additions. */
+@import "./mockup/styles.css";
+@import "./mockup/workflows.css";
+@import "./mockup/reviews.css";
+@import "./mockup/environment.css";
+@import "./mockup/sharing.css";
+@import "./mockup/settings.css";
+@import "./mockup/account.css";
+@import "./mockup/providers.css";
+@import "./mockup/models.css";
+@import "./mockup/roles.css";
+@import "./mockup/infrastructure.css";
+@import "./mockup/delegation.css";
+@import "./mockup/continuity.css";
+@import "./mockup/palette.css";
+@import "./mockup/entry.css";
+@import "./mockup/conductor.css";
+@import "./mockup/memory.css";
+@import "./mockup/compute.css";
+@import "./mockup/stage.css";
+@import "./mockup/host.css";
+@import "./mockup/automations.css";
+@import "./mockup/customise.css";
+@import "./mockup/appearance.css";
+@import "./app.css";

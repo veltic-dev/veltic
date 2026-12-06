@@ -1,0 +1,61 @@
+.dg-dialog { width: min(800px, calc(100vw - 40px)); max-width: none; max-height: calc(100dvh - 40px); padding: 0; }
+.dg-dialog .dialog-body { max-height: calc(100dvh - 190px); overflow-y: auto; }
+.dg-dialog .dialog-foot { flex-wrap: wrap; }
+.dg-scope { display: flex; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 12px; margin-bottom: 14px; }
+.dg-scope span { min-width: 0; overflow-wrap: anywhere; }
+.dg-scope span:last-child { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.dg-intro { color: var(--secondary); margin-bottom: 18px; }
+.dg-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 16px; }
+.dg-fields .field { min-width: 0; }
+.dg-fields select { width: 100%; }
+.dg-guidance { color: var(--secondary); font-size: 13px; margin-bottom: 10px; }
+.dg-plan { margin: 0 0 20px; padding-left: 21px; color: var(--muted); font-size: 12px; }
+.dg-plan li { padding: 2px 0; }
+.dg-field-note { font-size: 13px; padding: 4px 0 15px; }
+.dg-field-note span { display: block; margin-top: 9px; color: var(--muted); font-size: 12px; }
+.dg-comparison { display: flex; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-top: 20px; }
+.dg-comparison > div { flex: 1; min-width: 0; padding: 14px 0; }
+.dg-comparison > div + div { padding-left: 20px; border-left: 1px solid var(--border); }
+.dg-comparison span { display: block; color: var(--secondary); font-size: 12px; margin-bottom: 5px; }
+.dg-comparison strong { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.dg-verdict { margin: 11px 0 0; color: var(--secondary); font-size: 13px; }
+.dg-caution { color: var(--amber); font-size: 12px; margin-top: 10px; }
+.dg-details { border-top: 1px solid var(--border-soft); margin-top: 16px; padding-top: 12px; font-size: 12px; }
+.dg-details > summary { font-size: 13px; color: var(--secondary); cursor: pointer; padding: 4px 0; }
+.dg-details p { margin-top: 10px; color: var(--muted); }
+.dg-details .dg-fields { margin-top: 14px; }
+.dg-approach { margin: 0 0 15px; padding-top: 2px; border: 0; }
+.dg-approach .dg-plan { margin: 8px 0 0; }
+.dg-details > .field { margin-top: 12px; }
+.dg-costs { margin: 12px 0; }
+.dg-costs > div { display: flex; justify-content: space-between; gap: 16px; padding: 6px 0; border-bottom: 1px solid var(--border-soft); }
+.dg-costs dt { color: var(--secondary); }
+.dg-costs dd { margin: 0; font-variant-numeric: tabular-nums; }
+.dg-source-links { display: flex; flex-wrap: wrap; gap: 12px; }
+.dg-source-links a { color: var(--accent); }
+.dg-status { margin-right: auto; color: var(--muted); font-size: 12px; }
+.dg-receipt { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border-soft); font-size: 13px; }
+.dg-receipt small { display: block; color: var(--muted); margin-top: 3px; }
+.dg-packet-facts { margin: 18px 0; font-size: 13px; }
+.dg-packet-facts > div { display: grid; grid-template-columns: 115px minmax(0, 1fr); gap: 14px; padding: 8px 0; }
+.dg-packet-facts dt { color: var(--muted); }
+.dg-packet-facts dd { margin: 0; overflow-wrap: anywhere; }
+.dg-artifact { margin-top: 12px; padding: 10px 0; border-bottom: 1px solid var(--border-soft); }
+.dg-artifact > summary { cursor: pointer; overflow-wrap: anywhere; color: var(--secondary); }
+.dg-artifact pre { max-height: 180px; overflow: auto; background: var(--editor); padding: 12px; font: 11px/1.6 var(--mono); }
+.dg-evidence { margin-top: 15px; }
+.dg-evidence p { margin-top: 5px; overflow-wrap: anywhere; }
+.dg-help { color: var(--muted); font-size: 12px; margin-top: 14px; }
+.dg-dialog .notice { margin-top: 15px; }
+@media (max-width: 600px) {
+  .dg-dialog { width: calc(100vw - 24px); max-height: calc(100dvh - 24px); }
+  .dg-dialog .dialog-body { max-height: calc(100dvh - 200px); padding: 18px; }
+  .dg-dialog .dialog-head, .dg-dialog .dialog-foot { padding: 14px 18px; }
+  .dg-fields { grid-template-columns: minmax(0, 1fr); }
+  .dg-status { flex-basis: 100%; }
+  .dg-comparison > div + div { padding-left: 12px; }
+  .dg-comparison > div:first-child { padding-right: 12px; }
+  .dg-packet-facts > div { grid-template-columns: minmax(0, 1fr); gap: 3px; }
+  .dg-scope { flex-wrap: wrap; }
+  .dg-receipt { flex-wrap: wrap; }
+}

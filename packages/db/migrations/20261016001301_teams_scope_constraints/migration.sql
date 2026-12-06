@@ -1,0 +1,5 @@
+ALTER TABLE "member_spend" ADD COLUMN "source" text DEFAULT 'metered' NOT NULL;--> statement-breakpoint
+CREATE UNIQUE INDEX "projects_account_id_idx" ON "projects" ("account_id","id");--> statement-breakpoint
+ALTER TABLE "project_members" ADD CONSTRAINT "project_members_FZfyx1zeZjku_fkey" FOREIGN KEY ("account_id","project_id") REFERENCES "projects"("account_id","id") ON DELETE CASCADE;--> statement-breakpoint
+ALTER TABLE "project_members" ADD CONSTRAINT "project_members_EIVzqA5LIRcN_fkey" FOREIGN KEY ("account_id","user_id") REFERENCES "account_members"("account_id","user_id") ON DELETE CASCADE;--> statement-breakpoint
+ALTER TABLE "team_projects" ADD CONSTRAINT "team_projects_account_id_project_id_projects_account_id_id_fkey" FOREIGN KEY ("account_id","project_id") REFERENCES "projects"("account_id","id") ON DELETE CASCADE;

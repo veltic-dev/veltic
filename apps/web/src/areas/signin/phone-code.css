@@ -1,0 +1,31 @@
+.phone-signin {
+  margin: 24px 0;
+}
+.phone-signin .meta {
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.phone-signin-code {
+  font-family: var(--mono);
+  font-size: var(--text-4xl, 32px);
+  letter-spacing: 0.08em;
+  text-align: center;
+  margin: 28px 0;
+  color: var(--text);
+}
+.phone-signin-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.phone-signin button,
+.phone-signin-alternatives button {
+  min-height: 44px;
+}
+.phone-signin-alternatives {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+  margin-top: 24px;
+}

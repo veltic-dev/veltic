@@ -1,0 +1,85 @@
+# Generates Veltic.xcodeproj: `xcodegen generate` in apps/ios. Edit this file, not the
+# project; the app's logic lives in the local Swift package VelticKit.
+name: Veltic
+options:
+  deploymentTarget:
+    iOS: "26.0"
+  developmentLanguage: en
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: YES
+    DEAD_CODE_STRIPPING: YES
+packages:
+  VelticKit:
+    path: VelticKit
+targets:
+  Veltic:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    configFiles:
+      Debug: Config/Veltic.xcconfig
+      Release: Config/Veltic.xcconfig
+    sources:
+      - path: Veltic
+    dependencies:
+      - package: VelticKit
+        product: VelticKit
+    info:
+      path: Veltic/Info.plist
+      properties:
+        CFBundleDisplayName: Veltic
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        LSRequiresIPhoneOS: true
+        ITSAppUsesNonExemptEncryption: false
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+        NSLocalNetworkUsageDescription: Veltic connects to an instance on your network only when you enter one under Advanced.
+    settings:
+      base:
+        PRODUCT_NAME: Veltic
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ENABLE_PREVIEWS: YES
+  VelticUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources:
+      - path: VelticUITests
+    dependencies:
+      - target: Veltic
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.veltic.companion.uitests
+        GENERATE_INFOPLIST_FILE: YES
+        TEST_TARGET_NAME: Veltic
+        CODE_SIGN_STYLE: Automatic
+schemes:
+  Veltic:
+    build:
+      targets:
+        Veltic: all
+    run:
+      config: Debug
+      commandLineArguments:
+        "-VelticMock": false
+    test:
+      config: Debug
+      targets:
+        - VelticUITests
+    archive:
+      config: Release

@@ -1,0 +1,45 @@
+.cn-dialog[open] { display: flex; flex-direction: column; width: min(660px, calc(100vw - 32px)); max-height: calc(100dvh - 40px); overflow: hidden; }
+.cn-dialog .dialog-body { min-height: 0; overflow: auto; }
+.cn-dialog .dialog-head, .cn-dialog .dialog-foot { flex-shrink: 0; }
+.cn-dialog .dialog-foot { flex-wrap: wrap; }
+.cn-content { min-width: 0; overflow-wrap: anywhere; }
+.cn-content h3, .cn-captured h3 { font-size: 14px; font-weight: 600; }
+.cn-scope { display: flex; align-items: center; gap: 6px; color: var(--secondary); font-size: 12px; margin-bottom: 18px !important; }
+.cn-scope svg { flex-shrink: 0; }
+.cn-next { padding-bottom: 20px; border-bottom: 1px solid var(--border-soft); }
+.cn-next h3 { font-size: 17px; }
+.cn-next p, .cn-checklist-row p { color: var(--secondary); margin: 6px 0 12px !important; font-size: 13px; line-height: 1.6; }
+.cn-summary { margin: 18px 0; font-size: 13px; }
+.cn-summary > div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 14px; margin: 12px 0; }
+.cn-summary dt { color: var(--muted); }
+.cn-summary dd { margin: 0; color: var(--secondary); }
+.cn-updates { border-top: 1px solid var(--border-soft); padding-top: 16px; margin-bottom: 16px; }
+.cn-updates summary { cursor: pointer; color: var(--text); font-size: 13px; }
+.cn-updates ol { list-style: none; padding: 0; margin: 14px 0; }
+.cn-updates li { margin: 0 0 13px; }
+.cn-updates li > span { font-size: 11px; color: var(--muted); }
+.cn-updates li p { font-size: 13px; color: var(--secondary); margin: 3px 0 0 !important; white-space: pre-wrap; }
+.cn-related { display: flex; align-items: center; justify-content: space-between; gap: 14px; border-top: 1px solid var(--border-soft); padding: 14px 0; color: var(--muted); font-size: 12px; }
+.cn-checklist-row { display: flex; align-items: center; gap: 20px; justify-content: space-between; padding: 17px 0; border-top: 1px solid var(--border-soft); }
+.cn-checklist-row > div { min-width: 0; }
+.cn-check-actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-start; flex-shrink: 0; }
+.cn-checklist-row p { margin-bottom: 0 !important; }
+.cn-checklist { margin-bottom: 16px; }
+.cn-notes { margin-bottom: 20px; }
+.cn-note { padding: 15px 0; border-bottom: 1px solid var(--border-soft); }
+.cn-note p, .cn-captured p { white-space: pre-wrap; color: var(--secondary); font-size: 13px; margin: 6px 0 !important; }
+.cn-note small, .cn-captured small { display: block; color: var(--muted); font-size: 11px; }
+.cn-note-actions { display: flex; gap: 8px; margin-top: 10px; }
+#cn-note-form > h3 { margin-bottom: 14px; }
+#cn-note-form textarea, #cn-note-form input:not([type="checkbox"]) { width: 100%; }
+.cn-captured { margin-top: 20px; border-top: 1px solid var(--border-soft); padding-top: 16px; overflow-wrap: anywhere; }
+.cn-captured > div { margin-top: 12px; }
+@media (max-width: 600px) {
+  .cn-dialog[open] { width: calc(100vw - 16px); max-height: calc(100dvh - 16px); }
+  .cn-dialog .dialog-body { padding: 18px; }
+  .cn-dialog .dialog-foot { padding: 12px 14px; gap: 8px; }
+  .cn-dialog .dialog-foot > .button { flex: 1 1 auto; }
+  .cn-checklist-row { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .cn-summary > div { grid-template-columns: 1fr; gap: 3px; }
+  .cn-related { align-items: flex-start; flex-direction: column; gap: 8px; }
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "API Service"
+  short_description: "Fastify/tRPC architecture for Veltic"
+  default_prompt: "Use the api-service skill for apps/api work."

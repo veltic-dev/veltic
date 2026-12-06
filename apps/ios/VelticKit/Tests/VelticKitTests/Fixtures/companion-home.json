@@ -1,0 +1,95 @@
+{
+  "needsYou": [
+    {
+      "kind": "question",
+      "project": { "id": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b02", "name": "Ferryman", "mark": "F", "color": "sage", "key": "FER" },
+      "agent": { "id": "8a1d2c3b-4e5f-4a6b-8c7d-9e0f1a2b3c01", "name": "CSV validation", "status": "waiting", "revision": 6 },
+      "task": null,
+      "text": "Some customer files include extra columns we don't recognise. Should unknown columns be ignored, or should the whole import be rejected?",
+      "options": ["Ignore unknown columns", "Reject the import"],
+      "seq": 8,
+      "workspaceRevision": 6,
+      "reviewId": null,
+      "requiresSecureInput": false
+    },
+    {
+      "kind": "question",
+      "project": { "id": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01", "name": "Lumen", "mark": "L", "color": "violet", "key": "LUM" },
+      "agent": { "id": "8a1d2c3b-4e5f-4a6b-8c7d-9e0f1a2b3c03", "name": "Auth API", "status": "waiting", "revision": 12 },
+      "task": null,
+      "text": "Auth API needs RESEND_API_KEY to send sign-in email.",
+      "options": [],
+      "seq": 31,
+      "workspaceRevision": 12,
+      "reviewId": null,
+      "requiresSecureInput": true
+    },
+    {
+      "kind": "limit",
+      "project": { "id": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b03", "name": "Kava", "mark": "K", "color": "clay", "key": "KAV" },
+      "agent": { "id": "8a1d2c3b-4e5f-4a6b-8c7d-9e0f1a2b3c05", "name": "Reading mode", "status": "paused", "revision": 21 },
+      "task": null,
+      "text": "Paused at its spending limit",
+      "options": [],
+      "seq": null,
+      "workspaceRevision": 21,
+      "reviewId": null,
+      "requiresSecureInput": false
+    },
+    {
+      "kind": "review",
+      "project": { "id": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01", "name": "Lumen", "mark": "L", "color": "violet", "key": "LUM" },
+      "agent": null,
+      "task": { "id": "5b2e3d4c-6f7a-4b8c-9d0e-1f2a3b4c5d19", "key": "LUM-19", "title": "Remember dashboard filters" },
+      "text": "Sarah shared Remember dashboard filters for review.",
+      "options": [],
+      "seq": null,
+      "workspaceRevision": null,
+      "reviewId": "7c3f4e5d-8a9b-4c0d-a1e2-f3a4b5c6d719",
+      "requiresSecureInput": false
+    }
+  ],
+  "workingNow": [
+    {
+      "id": "8a1d2c3b-4e5f-4a6b-8c7d-9e0f1a2b3c02",
+      "name": "Email sign-in",
+      "status": "running",
+      "revision": 14,
+      "project": { "id": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01", "name": "Lumen", "mark": "L", "color": "violet", "key": "LUM" },
+      "currentPlanStep": "Connect the form to the sign-in API",
+      "spend": 2.26,
+      "limit": 10
+    }
+  ],
+  "brief": {
+    "newCount": 3,
+    "stillOpenCount": 2,
+    "items": [
+      {
+        "id": "2b0b8c55-1111-4a3c-9e55-0d0c7b6f5a01",
+        "finding": {
+          "fingerprint": "checkout-safari-autofill",
+          "title": "Checkout drops on Safari 26 when the card form autofills",
+          "problem": "Autofill clears the postcode field, so 4% of Safari checkouts fail.",
+          "evidence": [{ "kind": "metric", "label": "Safari checkout completion", "value": "-4%" }],
+          "severity": "p1",
+          "confidence": 0.8,
+          "proposedChange": "Keep the postcode when autofill fires.",
+          "predictedMetric": "Safari checkout completion back to 96%"
+        },
+        "product": { "projectId": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01", "name": "Lumen" },
+        "destination": { "kind": "brief" },
+        "change": "new",
+        "deskId": "4d4d4d4d-2222-4a3c-9e55-0d0c7b6f5a01",
+        "deskName": "Product watch",
+        "runId": "5e5e5e5e-3333-4a3c-9e55-0d0c7b6f5a01"
+      }
+    ]
+  },
+  "today": [
+    {
+      "project": { "id": "3f6c1a2e-0b1d-4c8e-9a51-6d2f8e7a1b01", "name": "Lumen", "mark": "L", "color": "violet", "key": "LUM" },
+      "facts": { "needsYou": 2, "working": 1, "waiting": 1, "appsRunning": 1, "openTasks": 5 }
+    }
+  ]
+}

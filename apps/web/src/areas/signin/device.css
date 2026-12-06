@@ -1,0 +1,34 @@
+.device-page .field input.device-code {
+  font-family: var(--mono);
+  font-size: var(--text-2xl) !important;
+  letter-spacing: 0.08em;
+  min-height: 48px;
+}
+.device-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+.device-actions .button {
+  flex: 1;
+  min-height: 44px;
+}
+.device-result {
+  color: var(--text);
+  line-height: 1.6;
+}
+.device-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+}
+@media (max-width: 760px) {
+  .sign-in.device-page {
+    place-items: start center;
+    padding: 64px 24px 24px;
+  }
+  .device-page .sign-in-card {
+    width: 100%;
+  }
+}

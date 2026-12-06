@@ -1,0 +1,4 @@
+interface:
+  display_name: "Web App"
+  short_description: "React/TanStack/Tailwind architecture for Veltic"
+  default_prompt: "Use the web-app skill for apps/web work."

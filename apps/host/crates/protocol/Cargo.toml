@@ -1,0 +1,11 @@
+[package]
+name = "veltic-host-protocol"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+description = "The Veltic Host wire protocol, mirrored from packages/shared/src/domain/hosts.ts"
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true

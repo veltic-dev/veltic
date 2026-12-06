@@ -1,0 +1,64 @@
+{
+	email {$ACME_EMAIL}
+	# Empty by default. The installer's --tls internal sets local_certs.
+	{$CADDY_GLOBAL_OPTIONS}
+	on_demand_tls {
+		ask http://veltic:8787/internal/preview-tls/ask
+	}
+	servers {
+		timeouts {
+			read_header 15s
+			idle 5m
+		}
+	}
+}
+
+{$VELTIC_DOMAIN} {
+	header {
+		X-Frame-Options DENY
+		Content-Security-Policy "frame-ancestors 'none'"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		Strict-Transport-Security "max-age=31536000"
+		-Server
+	}
+	respond /internal/* 404
+	reverse_proxy veltic:8787 {
+		flush_interval -1
+		transport http {
+			dial_timeout 10s
+			response_header_timeout 60s
+		}
+	}
+}
+
+# A catch-all permits individual certificates, without a DNS-provider API token.
+https:// {
+	tls {
+		on_demand
+	}
+	@preview host *.preview.{$VELTIC_DOMAIN}
+	handle @preview {
+		header {
+			X-Content-Type-Options nosniff
+			Referrer-Policy strict-origin-when-cross-origin
+			-Server
+		}
+		reverse_proxy veltic:8788 {
+			flush_interval -1
+			transport http {
+				dial_timeout 10s
+				response_header_timeout 60s
+			}
+		}
+	}
+	handle {
+		respond 404
+	}
+}
+
+http:// {
+	@known host {$VELTIC_DOMAIN} *.preview.{$VELTIC_DOMAIN}
+	redir @known https://{host}{uri} permanent
+	respond 404
+}

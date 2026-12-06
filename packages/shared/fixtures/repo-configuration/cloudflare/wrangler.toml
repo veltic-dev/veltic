@@ -1,0 +1,7 @@
+name = "pages-example"
+compatibility_date = "2026-10-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "local-pages"
+database_id = "00000000-0000-0000-0000-000000000001"

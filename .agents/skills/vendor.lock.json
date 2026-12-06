@@ -1,0 +1,9 @@
+{
+  "vendoredAt": "2026-10-10",
+  "note": "Third-party skills copied verbatim at a pinned commit. Update deliberately: re-fetch the new commit, diff, review, then bump the sha.",
+  "skills": [
+    { "names": ["better-interface", "better-accessibility", "better-layout", "better-writing", "better-typography", "better-colors", "better-ui", "interface-review"], "repo": "https://github.com/jakubkrehel/skills", "sha": "d574cc8a576dc24256ad38268b8d03d86724a1b3", "path": "skills/<name>", "licence": "MIT" },
+    { "names": ["review-animations"], "repo": "https://github.com/emilkowalski/skills", "sha": "e8a175de22ae1e49370fc144c1f3bb9aeedf988d", "path": "skills/review-animations", "licence": "MIT", "localChanges": ["agents/openai.yaml added to mirror disable-model-invocation for Codex"] },
+    { "names": ["impeccable"], "repo": "https://github.com/pbakaus/impeccable", "sha": "d0c934c03b", "path": "Codex build", "licence": "Apache-2.0", "note": "About v3.5 (2026-06-08); v4.5.2 is current. Update as its own reviewed change." }
+  ]
+}

@@ -1,0 +1,26 @@
+.phone-entry {
+  display: none;
+}
+@media (max-width: 760px) {
+  .phone-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border-soft);
+    padding: 8px 0;
+    margin-bottom: 20px;
+  }
+  .phone-entry a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex: 1;
+    min-height: 44px;
+    color: var(--accent-text);
+    font-size: 14px;
+  }
+  .phone-entry button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}

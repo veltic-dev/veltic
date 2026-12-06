@@ -1,0 +1,136 @@
+.pr-dialog {
+  width: min(680px, calc(100vw - 28px));
+}
+.pr-dialog[open] {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - 28px);
+  overflow: hidden;
+}
+.pr-dialog .dialog-head,
+.pr-dialog .dialog-foot {
+  flex: none;
+}
+.pr-dialog .dialog-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+.pr-content {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+.pr-content h3 {
+  font-size: 13px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+.pr-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-soft);
+}
+.pr-row > div {
+  min-width: 0;
+}
+.pr-row strong {
+  font-size: 13px;
+}
+.pr-row p,
+.pr-row small {
+  color: var(--muted);
+  font-size: 12px;
+}
+.pr-note {
+  margin-bottom: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-soft);
+  border-radius: var(--radius-sm);
+  background: var(--editor);
+  color: var(--secondary);
+  font-size: 12px;
+}
+.pr-note p {
+  margin-top: 4px;
+}
+.pr-details {
+  margin: 12px 0;
+  font-size: 12px;
+  color: var(--secondary);
+}
+.pr-details summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+.pr-details .field {
+  margin-top: 10px;
+}
+.pr-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.pr-auth {
+  display: grid;
+  gap: 12px;
+}
+.pr-auth p {
+  color: var(--secondary);
+}
+.pr-billing > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--border-soft);
+  font-size: 12px;
+}
+.pr-billing strong {
+  font-weight: 500;
+  text-align: right;
+}
+.pr-menu-entry {
+  padding-bottom: 12px;
+}
+.pr-source-chip {
+  font-size: 12px;
+  padding: 0;
+  color: var(--secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--border);
+  text-underline-offset: 3px;
+}
+.pr-attention {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 16px;
+  background: var(--editor);
+  color: var(--amber);
+  font-size: 12px;
+}
+@media (max-width: 600px) {
+  .pr-dialog .dialog-foot {
+    flex-wrap: wrap;
+  }
+  .pr-row .button,
+  .pr-actions .button,
+  .pr-dialog .dialog-foot .button {
+    min-height: 44px;
+  }
+  .pr-billing > div {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+}
+.pr-source-chip {
+  white-space: nowrap;
+}
+.dialog-body > .pr-note:first-child {
+  margin-bottom: 16px;
+}
